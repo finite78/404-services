@@ -110,7 +110,7 @@
             <p class="sp-amount"></p>
             <div class="sp-code"><output></output><button class="sp-copy" type="button">Copy</button></div>
             <a class="btn btn--accent btn--block" href="products.html">Use it now</a>
-            <p class="sp-hint">Paste the code in the discount field at checkout.</p>
+            <p class="sp-hint">Show this code in your Discord ticket to claim it.</p>
           </div>
         </div>
       </div>

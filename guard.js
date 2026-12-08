@@ -8,9 +8,10 @@
   var doc = document;
   doc.documentElement.classList.add("js", "guarded");
 
-  // los campos de texto (buscador) siguen funcionando con normalidad
+  // los campos de texto (buscador) y la línea de comunidad del pie siguen
+  // funcionando con normalidad (se pueden seleccionar y copiar)
   function isField(el) {
-    return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable='true']"));
+    return !!(el && el.closest && el.closest("input, textarea, select, [contenteditable='true'], .foot-alt"));
   }
 
   // clic derecho

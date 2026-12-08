@@ -1,28 +1,18 @@
 /* 404 SERVICES — hero.js
-   Entrada de la portada: logotipo que se dibuja letra a letra, brillo, glitch, aura, parallax con el ratón,
-   letras gigantes de fondo, fantasma ASCII y barra superior en movimiento. */
+   Entrada de la portada: parallax con el ratón, fantasma ASCII y barra superior en movimiento. */
 (() => {
   "use strict";
   const root = document.querySelector("[data-rx]");
   if (!root) return;
 
-  const NS = "http://www.w3.org/2000/svg";
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)");
-  const page = document.body;
-
-  const el = (tag, attrs = {}, parent) => {
-    const n = document.createElementNS(NS, tag);
-    for (const k in attrs) n.setAttribute(k, attrs[k]);
-    if (parent) parent.appendChild(n);
-    return n;
-  };
 
   /* ---------- Barra superior en movimiento ---------- */
   function initMarquee() {
     const bar = document.querySelector(".topbar");
     if (!bar) return;
-    const discord = typeof CONFIG !== "undefined" ? CONFIG.discordUrl : "#";
+    const discord = typeof CONFIG !== "undefined" && CONFIG.discordUrl ? CONFIG.discordUrl : "";
     const items = [
       ["Instant delivery on every order", "products.html", false],
       ["Questions? Open a ticket on our Discord", discord, true],
@@ -30,79 +20,12 @@
     ];
     const track = (hidden) =>
       `<div class="rx-track"${hidden ? ' aria-hidden="true"' : ""}>` +
-      items.map(([t, h, ext]) => `<a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}${hidden ? ' tabindex="-1"' : ""}>${t}</a>`).join("") +
+      items.map(([t, h, ext]) => h
+        ? `<a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ""}${hidden ? ' tabindex="-1"' : ""}>${t}</a>`
+        : `<span${hidden ? ' aria-hidden="true"' : ""}>${t}</span>`).join("") +
       `</div>`;
     bar.classList.add("rx-marquee");
     bar.innerHTML = track(false) + track(true);
-  }
-
-  /* ---------- Logotipo (trazados propios en hero-logo.js) ---------- */
-  const LOGO = window.RX_LOGO;
-  const VB = LOGO.viewBox.join(" ");
-
-  function letters(parent, line, offset, opts) {
-    return line.letters.map((d, k) => {
-      const p = el("path", { d }, parent);
-      if (opts.ids) p.id = `rx-l${offset + k}`;
-      if (opts.draw) {
-        p.setAttribute("pathLength", "1");
-        p.setAttribute("class", "rx-letter");
-        p.style.setProperty("--l", offset + k);
-      }
-      return p;
-    });
-  }
-
-  function buildLogo() {
-    const stack = root.querySelector(".rx-stack");
-    const [l1, l2] = LOGO.lines;
-    const n1 = l1.letters.length;
-    const vb = LOGO.viewBox;
-
-    const main = el("svg", { class: "rx-svg", viewBox: VB, focusable: "false" }, stack);
-    const defs = el("defs", {}, main);
-    const grad = (id, y0, y1, stops) => {
-      const g = el("linearGradient", { id, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0, y1: y0, y2: y1 }, defs);
-      stops.forEach(([o, c]) => el("stop", { offset: o, "stop-color": c }, g));
-    };
-    grad("rx-g-red", l1.y0, l1.y1, [[0, "#7f0f2a"], [0.4, "#be123c"], [0.72, "#f43f5e"], [0.84, "#fb7185"], [1, "#f43f5e"]]);
-    grad("rx-g-silver", l2.y0, l2.y1, [[0, "#ffffff"], [0.44, "#ffffff"], [0.64, "#e6e9ed"], [0.84, "#bcc3cd"], [1, "#939dab"]]);
-    const sh = el("linearGradient", { id: "rx-g-sheen", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
-    [[0, 0], [0.5, 0.75], [1, 0]].forEach(([o, a]) => el("stop", { offset: o, "stop-color": "#fff", "stop-opacity": a }, sh));
-    const clip = el("clipPath", { id: "rx-clip" }, defs);
-
-    letters(el("g", { fill: "url(#rx-g-red)", stroke: "#fb7185" }, main), l1, 0, { ids: true, draw: true });
-    letters(el("g", { fill: "url(#rx-g-silver)", stroke: "#f5f5f5" }, main), l2, n1, { ids: true, draw: true });
-    for (let i = 0; i < n1 + l2.letters.length; i++) el("use", { href: `#rx-l${i}` }, clip);
-    const gs = el("g", { "clip-path": "url(#rx-clip)" }, main);
-    const sheen = el("rect", { class: "rx-sheen", x: vb[0] - 360, y: vb[1] - 60, width: 300, height: vb[3] + 120, fill: "url(#rx-g-sheen)" }, gs);
-    sheen.style.setProperty("--rx-sweep", `${Math.round(vb[2] + 720)}px`);
-
-    // copias planas para el efecto glitch
-    ["a", "b"].forEach((k) => {
-      const s = el("svg", { class: `rx-svg rx-slice rx-slice--${k}`, viewBox: VB, focusable: "false" }, stack);
-      letters(el("g", { fill: "#f43f5e" }, s), l1, 0, {});
-      letters(el("g", { fill: "#fff" }, s), l2, n1, {});
-    });
-
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("rx-ready")));
-    return stack;
-  }
-
-  /* ---------- Glitch de vez en cuando ---------- */
-  function initGlitch(stack) {
-    const targets = [...root.querySelectorAll("[data-glitch]")];
-    const fire = () => {
-      if (!document.hidden && !reduced.matches) {
-        const t = stack && Math.random() < 0.4 ? stack : targets[Math.floor(Math.random() * targets.length)];
-        if (t) {
-          t.classList.add("is-glitch");
-          setTimeout(() => t.classList.remove("is-glitch"), 420);
-        }
-      }
-      setTimeout(fire, 7000 + Math.random() * 11000);
-    };
-    setTimeout(fire, 6000);
   }
 
   /* ---------- Parallax con el ratón (muelle) ---------- */
@@ -203,8 +126,6 @@
   }
 
   initMarquee();
-  const stack = buildLogo();
-  initGlitch(stack);
   initParallax();
   initGhost();
 })();

@@ -8,11 +8,23 @@
 const CONFIG = {
   brand: "404 SERVICES",
 
-  // Dirección oficial de la web (sin barra final)
-  siteUrl: "https://rebornedsoftwares.cc",
+  // Dirección oficial de la web (sin barra final). ← pon aquí tu dominio
+  siteUrl: "https://example.com",
 
-  // Invitación de Discord (todos los botones de la web apuntan aquí)
-  discordUrl: "https://discord.gg/UqDUfEGMpY",
+  // Invitación de Discord: todos los botones de la web apuntan aquí.
+  // ← pega tu invitación (p. ej. "https://discord.gg/abcd1234"). Vacío = sin botones de Discord.
+  discordUrl: "https://discord.gg/j36KqBfwVX",
+
+  // Segundo servidor de la comunidad (el de tu amigo). Sale como una línea en el pie;
+  // el nombre visible se saca de la propia URL. ← Vacío = la línea no aparece.
+  communityUrl: "https://freedm.wtf",
+
+  // Base de tu API (opcional): estado en vivo, vouches y analítica propia.
+  // ← p. ej. "https://api.example.com". Vacío = la web no hace ninguna petición.
+  apiBase: "",
+
+  // Galerías de producto: actívalas cuando existan las imágenes en assets/products/gallery/.
+  gallery: false,
 
   // Barra de color de arriba del todo
   topbar: { text: "Need help buying?", link: "Open a ticket in our Discord server" },
@@ -62,17 +74,6 @@ const CONFIG = {
     { q: "Are there rules for using the products?", a: "Yes. Products must be used responsibly. Misuse or abuse will not be tolerated." },
   ],
 
-  // Trustpilot: las reseñas son las reales de tu perfil público (no se inventa ninguna nota).
-  // Opcional: para que salga el widget oficial con estrellas, pega aquí los datos del
-  // código que te da Trustpilot Business → Integrations → TrustBox (data-businessunit-id y
-  // data-template-id). Si los dejas en "", se muestran solo los botones.
-  trustpilot: {
-    domain: "rebornedsoftwares.cc",
-    businessUnitId: "6afd9534a7dbf30ad4d2c31e",
-    templateId: "56278e9abfbbba0bdcd568bc",
-    widgetHeight: "52px",
-  },
-
   // Fecha de la última revisión de la página de estado (cámbiala a mano al actualizar estados).
   statusUpdated: "November 21, 2026",
 
@@ -106,49 +107,49 @@ const CONFIG = {
      image       Ruta de imagen, p. ej. "assets/products/mi-producto.jpg"
                  (si lo dejas vacío "" se genera una portada con el logo)
      status      "Available" | "Updating" | "Out of stock"
-     komerza     ID del producto en Komerza (pago en la web). Si lo dejas vacío "",
-                 "Buy Now" manda al Discord como antes.
+     komerza     ID de TU producto en Komerza (pago en la web). Si lo dejas vacío "",
+                 "Buy Now" usa el campo link o, si tampoco hay, se muestra desactivado.
      variant     (dentro de cada licencia de plans) ID de la variante de Komerza de esa
                  licencia, p. ej. { label: "Week Key", price: 14.99, variant: "abc-123..." }
-     link        Enlace de compra alternativo si no usas Komerza ("" = Discord)
+     link        Enlace de compra alternativo si no usas Komerza ("" = sin enlace)
      featured    true → aparece en la portada (se muestran los 3 primeros)
      statusNote  (opcional) nota que se muestra en la página de estado
      updated     (opcional) fecha propia de "Last updated" en la página de estado
    -------------------------------------------------------------------------- */
 const SYSTEMS = ["Windows 10 & 11 (All Winver)", "AMD & Intel Processors"];
 const products = [
-  { name: "Outplayed Valorant", category: "Valorant", image: "assets/products/outplayed-valorant.webp", status: "Available", komerza: "7dc51b04-eae9-4be9-bf85-585da188e6b8", link: "", featured: true, systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 9.99, variant: "870dc532-6b91-4c53-b590-51e3998a7e34" }, { label: "1 Week Key", price: 24.99, variant: "2712809f-6200-48aa-abf1-ff4b24b3eba3" }, { label: "1 Month Key", price: 34.99, variant: "6013a72a-8c90-4647-bd47-fad778f9483a" }, { label: "Lifetime Key", price: 54.99, variant: "d943a2f4-3dce-4392-ace7-9500db90fa67" }] },
-  { name: "Outplayed Valorant Pro", category: "Valorant", image: "assets/products/outplayed-valorant-pro.webp", status: "Available", komerza: "4184e631-8d69-45e3-bdf0-1bf75d4e0359", link: "", featured: true, systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 9.99, variant: "902bc7df-12b3-409a-9300-9910db9c2efd" }, { label: "1 Week Key", price: 34.99, variant: "45a80778-8d88-42b1-861d-8c37ccb4cbfa" }, { label: "1 Month Key", price: 54.99, variant: "64e8b83a-e6ca-4999-964b-4972bdb368d4" }, { label: "Lifetime Key", price: 84.99, variant: "370e255d-9cfd-483a-8e59-bd6665464832" }] },
-  { name: "Outplayed Valorant Private", category: "Valorant", image: "assets/products/outplayed-valorant-private.webp", status: "Available", komerza: "5ca9fe5b-b622-42b2-9f11-2d76a3a0be23", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Week Key", price: 64.99, variant: "157897c3-b538-4629-8b7a-becdde9b3966" }, { label: "1 Month Key", price: 149.99, variant: "94fdd839-c0c4-44f0-8f1f-c062f66829bb" }, { label: "3 Months Key", price: 299.99, variant: "d756c8fb-5fd8-48fd-94b2-e40d8989aebb" }, { label: "Lifetime Key", price: 549.99, variant: "47f31956-960f-4bcd-9f19-53e389fade4e" }] },
-  { name: "Outplayed Valorant Skins", category: "Valorant", image: "assets/products/outplayed-valorant-skins.webp", status: "Available", komerza: "41547802-2fa1-4c97-9b40-7d19b37d2a4c", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 4.99, variant: "a6190c3f-dfd5-47a0-b144-c4c5ca4179b4" }, { label: "1 Week Key", price: 14.99, variant: "f7e28620-3ceb-4524-ab01-5a9d648b0867" }, { label: "1 Month Key", price: 24.99, variant: "17647ceb-01bb-4f5b-9568-ec60bfc1eda0" }, { label: "Lifetime Key", price: 39.99, variant: "9a7126d2-db22-477d-ab30-425ad6424d27" }] },
-  { name: "Outplayed Fortnite", category: "Fortnite", image: "assets/products/outplayed-fortnite.webp", status: "Updating", komerza: "04eb9eaf-8a21-4b4e-a963-7a0a34ff8f0e", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 9.99, variant: "def9f1e4-fbf2-4b24-82a8-61a4695732b0" }, { label: "1 Week Key", price: 29.99, variant: "6538de07-3b0f-40a7-9337-e8afa2989ed6" }, { label: "1 Month Key", price: 44.99, variant: "137b7fb1-4587-4607-936f-90d5920f1aeb" }, { label: "Lifetime Key", price: 64.99, variant: "a740c3c3-4b7f-491f-a581-d32a11425355" }] },
-  { name: "Outplayed Perm", category: "Windows", image: "assets/products/outplayed-perm.webp", status: "Available", komerza: "fa41f2e8-924a-41d2-861f-890004d7e618", link: "", featured: true, systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 9.99, variant: "6d17ac95-249b-4f03-a876-c2cc1c6394cb" }, { label: "1 Week Key", price: 19.99, variant: "f7cf8676-066b-4681-8849-bf069724fb85" }, { label: "1 Month Key", price: 29.99, variant: "23d997a2-12b4-4c02-8236-7c65dc1f9874" }, { label: "Lifetime Key", price: 54.99, variant: "8c34fcf6-c1c9-49ed-b422-62e8881044da" }] },
-  { name: "Outplayed Rob Run", category: "Rob Run", image: "assets/products/outplayed-robrun.webp", status: "Out of stock", komerza: "425bbeae-ef16-454c-8b05-572b52482040", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 9.99, variant: "b848ce6d-ff5b-4ba4-bfae-edd099b7f6a2" }, { label: "1 Week Key", price: 24.99, variant: "69a3a9dc-d838-44e1-97e5-04f2c49be81d" }, { label: "1 Month Key", price: 34.99, variant: "54b5541c-9045-49fe-9b4b-ad91377ee795" }, { label: "Lifetime Key", price: 54.99, variant: "90313812-101b-4769-a57d-8d4386bf47b0" }] },
-  { name: "Bullet Spoofer", category: "Windows", image: "assets/products/bullet-spoofer.webp", status: "Available", komerza: "a1c18e42-cc3b-4fc8-8dba-a90b9978700b", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 4.99, variant: "d9872c7c-e16d-4b46-b36b-c365c254cda9" }, { label: "3 Days Key", price: 9.99, variant: "599dc1a3-9b94-4997-91e9-a0b3f130bda4" }, { label: "7 Days Key", price: 14.99, variant: "276e57e6-b002-4481-b766-845d6106b5fa" }, { label: "30 Days Key", price: 34.99, variant: "af1e40dc-1027-4d01-8d31-31d3d6c43bae" }, { label: "90 Days Key", price: 59.99, variant: "ce41ac25-6939-440b-89ed-e0c9c16483e1" }] },
-  { name: "Zaliant Perm", category: "Windows", image: "assets/products/pet.webp", status: "Available", updated: "November 24, 2026", statusNote: "V5.0 update: new interface + Windows 11 26H2 support", komerza: "24c54805-6888-4b87-aa87-638e5686ba69", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "One-time Key", price: 14.99, variant: "a7682868-a2c3-4337-858d-2aae4deb405d" }, { label: "Lifetime Key", price: 39.99, variant: "40737a65-9da0-429f-94fa-8bdf8a6a35e5" }] },
-  { name: "404 Services Temp", category: "Windows", image: "assets/products/reborned-temp.webp", status: "Available", komerza: "6359ecee-0c7e-4c66-a3e5-f0c4c54c4005", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 4.99, variant: "d592a91c-706d-4c23-81a9-a77b364af235" }, { label: "1 Week Key", price: 14.99, variant: "445ad0e1-232b-48e8-9d1b-00c5c48eed98" }, { label: "1 Month Key", price: 29.99, variant: "3246951c-b7b5-48b5-9b82-7f234ca236c5" }, { label: "3 Months Key", price: 69.99, variant: "612bbb09-7cc6-42b9-b313-90eb525a486d" }, { label: "Lifetime Key", price: 149.99, variant: "00525870-4005-4465-b8ba-1163d5d33231" }] },
-  { name: "Pirates Emulator", category: "Fortnite", image: "assets/products/pirates-emu.webp", status: "Available", komerza: "d6d695aa-a0e6-41eb-b1fe-3f9024393aea", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "24 Hours Key", price: 4.99, variant: "3eaa59bc-3bb8-4c90-9baa-86b073aaa1e3" }, { label: "3 Days Key", price: 12.49, variant: "a3507501-08a9-4ea4-aa93-21bdb7c52e99" }, { label: "7 Days Key", price: 24.99, variant: "ef17d918-8269-4a2d-9b67-22ac925a1bd7" }, { label: "30 Days Key", price: 49.99, variant: "3a40fbe4-3150-4bcf-8ed5-738428f9662d" }, { label: "Lifetime Key", price: 149.99, variant: "13e25661-707f-4caf-bbc4-3b3d6f64e2e2" }] },
-  { name: "Zalo Emulator", category: "Valorant", image: "assets/products/zalo-emulator.webp", status: "Available", komerza: "e6c67903-7501-4c30-9e6a-252af88af37f", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "3 Days Key", price: 24.99, variant: "3e7ddfce-c0b4-4a44-93f5-9ad167db0c5d" }, { label: "1 Week Key", price: 49.99, variant: "2a66e738-8d63-4039-b1b5-4141a87a4b68" }, { label: "1 Month Key", price: 74.99, variant: "717da116-9fc6-43d6-ab91-419063433a2b" }, { label: "Lifetime Key", price: 199.99, variant: "9d0c7322-683c-4b18-8f45-24c53160db4a" }] },
-  { name: "Zalo Emulator Pro", category: "Valorant", image: "assets/products/zalo-emulator-pro.webp", status: "Available", komerza: "22415d30-e1f4-412e-afbd-e913577c5cb9", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Week Key", price: 99.99, variant: "dabe49de-54a0-4128-9add-f0e32ef7c2ed" }, { label: "1 Month Key", price: 249.99, variant: "93b5f4fa-4ef0-4865-b22b-510156605375" }, { label: "Lifetime + Valorant Private", price: 499.99, variant: "fc7ab6fb-2f5c-491e-bc94-740b44cfb93a" }] },
-  { name: "Zaliant Rust", category: "Rust", image: "assets/products/rasta.webp", status: "Available", komerza: "ea8e4118-7f16-4283-8b88-b2015183ecf3", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "Week Key", price: 14.99, variant: "d9dd285c-fc57-44fd-9444-da6a4afa8735" }, { label: "Month Key", price: 39.99, variant: "48c8f68a-ffe1-4bfe-8656-13787ddc124e" }, { label: "Lifetime Key", price: 79.99, variant: "280aff6a-bf96-4ff9-a140-3358147c1030" }] },
-  { name: "Zalo Rust", category: "Rust", image: "assets/products/zalo-rust.webp", status: "Available", komerza: "c4dc996a-0fee-40fd-a415-cf9d5356834d", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 7.99, variant: "33466d35-f06c-405f-b509-8ab1857de4f0" }, { label: "3 Days Key", price: 17.99, variant: "fed0a774-5872-4648-af52-53e52e99c87c" }, { label: "7 Days Key", price: 29.99, variant: "883083e8-5df2-4a6d-82b2-907a7df03d11" }, { label: "30 Days Key", price: 59.99, variant: "4f7e4f52-aeb3-4874-9245-3f8225a4a33a" }] },
-  { name: "Zalo R6", category: "Rainbow Six", image: "assets/products/zalo-r6.webp", status: "Available", komerza: "944e483b-3a87-417c-b9a4-2532eacdfd59", link: "", systems: SYSTEMS, features: [],
-    plans: [{ label: "1 Day Key", price: 8.99, variant: "0782f3a7-41f2-419d-87f2-9f810c96c42a" }, { label: "3 Days Key", price: 17.99, variant: "de31b36e-ae46-43d6-a5bb-97c13809dbe6" }, { label: "7 Days Key", price: 29.99, variant: "a6ef93e2-cf85-492f-bc33-f0c76a5ca6db" }, { label: "30 Days Key", price: 59.99, variant: "71bc2a32-90a3-4668-82e2-80a9631ffe60" }] },
+  { name: "Outplayed Valorant", category: "Valorant", image: "assets/products/outplayed-valorant.webp", status: "Available", komerza: "", link: "", featured: true, systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 9.99, variant: "" }, { label: "1 Week Key", price: 24.99, variant: "" }, { label: "1 Month Key", price: 34.99, variant: "" }, { label: "Lifetime Key", price: 54.99, variant: "" }] },
+  { name: "Outplayed Valorant Pro", category: "Valorant", image: "assets/products/outplayed-valorant-pro.webp", status: "Available", komerza: "", link: "", featured: true, systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 9.99, variant: "" }, { label: "1 Week Key", price: 34.99, variant: "" }, { label: "1 Month Key", price: 54.99, variant: "" }, { label: "Lifetime Key", price: 84.99, variant: "" }] },
+  { name: "Outplayed Valorant Private", category: "Valorant", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Week Key", price: 64.99, variant: "" }, { label: "1 Month Key", price: 149.99, variant: "" }, { label: "3 Months Key", price: 299.99, variant: "" }, { label: "Lifetime Key", price: 549.99, variant: "" }] },
+  { name: "Outplayed Valorant Skins", category: "Valorant", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 4.99, variant: "" }, { label: "1 Week Key", price: 14.99, variant: "" }, { label: "1 Month Key", price: 24.99, variant: "" }, { label: "Lifetime Key", price: 39.99, variant: "" }] },
+  { name: "Outplayed Fortnite", category: "Fortnite", image: "", status: "Updating", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 9.99, variant: "" }, { label: "1 Week Key", price: 29.99, variant: "" }, { label: "1 Month Key", price: 44.99, variant: "" }, { label: "Lifetime Key", price: 64.99, variant: "" }] },
+  { name: "Outplayed Perm", category: "Windows", image: "assets/products/outplayed-perm.webp", status: "Available", komerza: "", link: "", featured: true, systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 9.99, variant: "" }, { label: "1 Week Key", price: 19.99, variant: "" }, { label: "1 Month Key", price: 29.99, variant: "" }, { label: "Lifetime Key", price: 54.99, variant: "" }] },
+  { name: "Outplayed Rob Run", category: "Rob Run", image: "", status: "Out of stock", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 9.99, variant: "" }, { label: "1 Week Key", price: 24.99, variant: "" }, { label: "1 Month Key", price: 34.99, variant: "" }, { label: "Lifetime Key", price: 54.99, variant: "" }] },
+  { name: "Bullet Spoofer", category: "Windows", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 4.99, variant: "" }, { label: "3 Days Key", price: 9.99, variant: "" }, { label: "7 Days Key", price: 14.99, variant: "" }, { label: "30 Days Key", price: 34.99, variant: "" }, { label: "90 Days Key", price: 59.99, variant: "" }] },
+  { name: "Zaliant Perm", category: "Windows", image: "", status: "Available", updated: "November 24, 2026", statusNote: "V5.0 update: new interface + Windows 11 26H2 support", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "One-time Key", price: 14.99, variant: "" }, { label: "Lifetime Key", price: 39.99, variant: "" }] },
+  { name: "404 Services Temp", category: "Windows", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 4.99, variant: "" }, { label: "1 Week Key", price: 14.99, variant: "" }, { label: "1 Month Key", price: 29.99, variant: "" }, { label: "3 Months Key", price: 69.99, variant: "" }, { label: "Lifetime Key", price: 149.99, variant: "" }] },
+  { name: "Pirates Emulator", category: "Fortnite", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "24 Hours Key", price: 4.99, variant: "" }, { label: "3 Days Key", price: 12.49, variant: "" }, { label: "7 Days Key", price: 24.99, variant: "" }, { label: "30 Days Key", price: 49.99, variant: "" }, { label: "Lifetime Key", price: 149.99, variant: "" }] },
+  { name: "Zalo Emulator", category: "Valorant", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "3 Days Key", price: 24.99, variant: "" }, { label: "1 Week Key", price: 49.99, variant: "" }, { label: "1 Month Key", price: 74.99, variant: "" }, { label: "Lifetime Key", price: 199.99, variant: "" }] },
+  { name: "Zalo Emulator Pro", category: "Valorant", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Week Key", price: 99.99, variant: "" }, { label: "1 Month Key", price: 249.99, variant: "" }, { label: "Lifetime + Valorant Private", price: 499.99, variant: "" }] },
+  { name: "Zaliant Rust", category: "Rust", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "Week Key", price: 14.99, variant: "" }, { label: "Month Key", price: 39.99, variant: "" }, { label: "Lifetime Key", price: 79.99, variant: "" }] },
+  { name: "Zalo Rust", category: "Rust", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 7.99, variant: "" }, { label: "3 Days Key", price: 17.99, variant: "" }, { label: "7 Days Key", price: 29.99, variant: "" }, { label: "30 Days Key", price: 59.99, variant: "" }] },
+  { name: "Zalo R6", category: "Rainbow Six", image: "", status: "Available", komerza: "", link: "", systems: SYSTEMS, features: [],
+    plans: [{ label: "1 Day Key", price: 8.99, variant: "" }, { label: "3 Days Key", price: 17.99, variant: "" }, { label: "7 Days Key", price: 29.99, variant: "" }, { label: "30 Days Key", price: 59.99, variant: "" }] },
 ];
 
 /* --------------------------------------------------------------------------
@@ -418,12 +419,12 @@ const GALLERY = {
 
 /* --------------------------------------------------------------------------
    FREE TOOLS (free-tools.html). Para añadir otro programa, copia un bloque.
-   download: "" → el botón lleva al Discord (canal #free-tools)
+   download: "" → sin botón de descarga (si hay invitación de Discord, el botón lleva allí)
    -------------------------------------------------------------------------- */
 const TOOLS = [
   {
     id: "reborned-sc", name: "404 Services SC", kind: "Serial Checker", version: "1.0", size: "480 KB",
-    os: "Win 10 / 11 · x64", icon: "assets/tools/reborned-sc-icon.png", download: "",
+    os: "Win 10 / 11 · x64", icon: "assets/tools/reborned-sc-icon.svg", download: "",
     tagline: "Every hardware ID on your PC. Hide them in one click.",
     shots: [
       { label: "Serials", src: "assets/tools/reborned-sc-serials.webp" },
@@ -439,7 +440,7 @@ const TOOLS = [
       ],
       system: [
         ["System", [["Windows", "Windows 11 Pro (Build 26200)"], ["CPU", "AMD Ryzen 7 5800X 8-Core"], ["GPU", "NVIDIA GeForce RTX 3070"]]],
-        ["404 Services", [["Version", "404 SERVICES SC V1.0"], ["Website", "rebornedsoftwares.cc", 0, "index.html"], ["Discord", "Join our server", 0, "discord"], ["Spoofers", "View all spoofers", 0, "hwid-spoofer.html"]]],
+        ["404 Services", [["Version", "404 SERVICES SC V1.0"], ["Website", CONFIG.siteUrl.replace(/^https?:\/\//, ""), 0, "index.html"], ["Discord", "Join our server", 0, "discord"], ["Spoofers", "View all spoofers", 0, "hwid-spoofer.html"]]],
         ["Basic Information", [["Secure Boot", "Off", 0, 0, "off"], ["TPM", "On", 0, 0, "on"], ["HVCI", "Off", 0, 0, "off"], ["Virtualization", "On", 0, 0, "on"], ["VT-d / IOMMU", "On", 0, 0, "on"]]],
         ["Status", [["Serials", "Hidden", 0, 0, "state"], ["Disks found", "1"]]],
       ],
@@ -558,9 +559,30 @@ const fromPrice = (p) => (p.plans && p.plans.length ? Math.min(...p.plans.map((x
 const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const urlOf = (p) => `product.html?id=${slug(p)}`;
 const page = document.body.dataset.page;
-const discord = esc(CONFIG.discordUrl);
+// acepta "discord.gg/xyz" o "https://discord.gg/xyz"
+const fullUrl = (u) => {
+  u = String(u || "").trim();
+  return u ? (/^https?:\/\//i.test(u) ? u : "https://" + u) : "";
+};
+const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ""); } catch { return ""; } };
+const discord = esc(fullUrl(CONFIG.discordUrl));
+const communityUrl = fullUrl(CONFIG.communityUrl);
+const community = esc(communityUrl);
+const communityName = esc(hostOf(communityUrl));
 const ext = 'target="_blank" rel="noopener"';
+// enlace a Discord solo si hay invitación configurada; si no, texto plano
+const dtext = (label) => (discord ? `<a href="${discord}" ${ext}>${label}</a>` : label);
 const brandName = CONFIG.brand.charAt(0) + CONFIG.brand.slice(1).toLowerCase();
+// enlaces marcados con data-discord en el HTML estático
+function wireDiscord() {
+  document.querySelectorAll("a[data-discord]").forEach((a) => {
+    if (!discord) return a.remove();
+    a.href = CONFIG.discordUrl;
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
+
 
 /* ---------- Barra superior, navbar y footer ---------- */
 function renderHeader() {
@@ -570,17 +592,17 @@ function renderHeader() {
   const links = NAV.map((n) => `<a href="${n.href}"${n.id === current ? ' aria-current="page"' : ""}>${n.label}</a>`).join("");
   host.innerHTML = `
     <a class="skip" href="#main">Skip to content</a>
-    <div class="topbar"><span>${esc(CONFIG.topbar.text)}</span><a href="${discord}" ${ext}>${esc(CONFIG.topbar.link)}</a></div>
+    <div class="topbar"><span>${esc(CONFIG.topbar.text)}</span>${discord ? `<a href="${discord}" ${ext}>${esc(CONFIG.topbar.link)}</a>` : ""}</div>
     <nav class="nav" aria-label="Main">
       <div class="nav-pill">
         <a class="brand" href="index.html" aria-label="${esc(CONFIG.brand)} home"><img src="assets/logo.png" alt="" width="34" height="22"><span>${esc(CONFIG.brand)}</span></a>
         <div class="nav-links">${links}</div>
         <div class="nav-right">
-          <a class="btn btn--accent btn--pill" href="${discord}" ${ext}>${ICONS.chat}Join Discord</a>
+          ${discord ? `<a class="btn btn--accent btn--pill" href="${discord}" ${ext}>${ICONS.chat}Join Discord</a>` : ""}
           <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Open menu"><span></span><span></span><span></span></button>
         </div>
       </div>
-      <div class="nav-drawer" id="nav-drawer">${links}<a class="btn btn--accent btn--block" href="${discord}" ${ext}>${ICONS.chat}Join Discord</a></div>
+      <div class="nav-drawer" id="nav-drawer">${links}${discord ? `<a class="btn btn--accent btn--block" href="${discord}" ${ext}>${ICONS.chat}Join Discord</a>` : ""}</div>
     </nav>`;
   const nav = $(".nav", host);
   const toggle = $(".nav-toggle", host);
@@ -609,6 +631,7 @@ function renderFooter() {
             <a class="brand" href="index.html"><img src="assets/logo.png" alt="" width="46" height="30"><span>${esc(CONFIG.brand)}</span></a>
             <span class="chip"><i></i>${esc(CONFIG.footerChip)}</span>
           </div>
+          ${community && communityName ? `<p class="foot-alt">Community app: <a href="${community}" ${ext} aria-label="Our community app on ${communityName}"><b>${communityName}</b></a></p>` : ""}
           <p>${esc(CONFIG.footerAbout)}</p>
           <h2>Our Products</h2>
           <ul class="dash-list">${products.map((p) => `<li><a href="${urlOf(p)}">${esc(p.name)}</a></li>`).join("")}</ul>
@@ -622,8 +645,7 @@ function renderFooter() {
           <p>${esc(CONFIG.footerLinksText)}</p>
           <ul class="bullet-list">
             ${NAV.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}
-            <li><a href="${discord}" ${ext}>Discord</a></li>
-            ${CONFIG.trustpilot ? `<li><a href="${tpUrl("review")}" ${ext}>Trustpilot</a></li>` : ""}
+            ${discord ? `<li><a href="${discord}" ${ext}>Discord</a></li>` : ""}
           </ul>
         </div>
       </div>
@@ -687,10 +709,10 @@ function renderHero(h) {
   ).join("");
 
   $("#hero-badge").innerHTML = `<i></i>${esc(h.badge)}<b>›</b>`;
-  $("#hero-badge").href = CONFIG.discordUrl;
+  if (discord) $("#hero-badge").href = CONFIG.discordUrl;
   $("#hero-title").innerHTML = `${esc(h.titleStart)} <span class="accent">${esc(h.titleAccent)}</span>`;
   $("#hero-sub").textContent = h.subtitle;
-  $("#hero-cta").innerHTML = `<a class="btn btn--light" href="products.html">Get Started</a><a class="btn btn--dark" href="${discord}" ${ext}>Join Discord</a>`;
+  $("#hero-cta").innerHTML = `<a class="btn btn--light" href="products.html">Get Started</a>${discord ? `<a class="btn btn--dark" href="${discord}" ${ext}>Join Discord</a>` : ""}`;
 
 }
 
@@ -786,7 +808,7 @@ function renderHome() {
         <p class="support-big">24/7</p>
         <p class="support-word">Support</p>
         <div class="support-cta">
-          <a class="btn btn--accent" href="${discord}" ${ext}>${ICONS.headset}Get Support</a>
+          ${discord ? `<a class="btn btn--accent" href="${discord}" ${ext}>${ICONS.headset}Get Support</a>` : ""}
           <a class="btn btn--dark" href="status.html">${ICONS.grid}Product Status</a>
         </div>
       </div>
@@ -794,7 +816,6 @@ function renderHome() {
 
   renderGuarantee();
   renderCompare();
-  renderTrustpilot();
 }
 
 /* ---------- Portada: garantía + "pruébalo un día" ---------- */
@@ -860,40 +881,6 @@ function renderCompare() {
   range.addEventListener("input", () => set(+range.value));
 }
 
-/* ---------- Trustpilot ---------- */
-function tpUrl(kind) {
-  return `https://www.trustpilot.com/${kind}/${encodeURIComponent(CONFIG.trustpilot.domain)}`;
-}
-const TP_STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00b67a" d="M12 2.5l2.6 7.1h7.5l-6.1 4.4 2.3 7.2L12 16.8l-6.3 4.4 2.3-7.2-6.1-4.4h7.5z"/></svg>';
-function renderTrustpilot() {
-  const host = $("#trustpilot");
-  const t = CONFIG.trustpilot;
-  if (!host) return;
-  if (!t) return void host.closest("section")?.remove();
-  const widget = t.businessUnitId && t.templateId
-    ? `<div class="tp-widget"><div class="trustpilot-widget" data-locale="en-US" data-template-id="${esc(t.templateId)}"
-        data-businessunit-id="${esc(t.businessUnitId)}" data-style-height="${esc(t.widgetHeight)}" data-style-width="100%" data-theme="dark">
-        <a href="${tpUrl("review")}" ${ext}>Trustpilot</a></div></div>`
-    : "";
-  host.innerHTML = `
-    <div class="tp-card">
-      <div class="tp-brand">${TP_STAR}<span>Trustpilot</span></div>
-      <h3>Bought from us? <span class="accent">Tell everyone.</span></h3>
-      <p>Every review on our Trustpilot page comes from a real customer and is public for anyone to read, good or bad.</p>
-      ${widget}
-      <div class="tp-actions">
-        ${widget ? "" : `<a class="btn btn--accent" href="${tpUrl("evaluate")}" ${ext}>Write a Review</a>`}
-        <a class="btn btn--dark" href="${tpUrl("review")}" ${ext}>Read Reviews</a>
-      </div>
-    </div>`;
-  if (widget) {
-    const sc = document.createElement("script");
-    sc.src = "https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js";
-    sc.async = true;
-    document.head.appendChild(sc);
-  }
-}
-
 /* ---------- Catálogo ---------- */
 function renderCatalog() {
   const grid = $("#catalog"), cats = $("#cats"), input = $("#search"), count = $("#count");
@@ -938,7 +925,7 @@ function renderProduct() {
   document.title = `${p.name} — ${CONFIG.brand}`;
   const canon = document.createElement("link");
   canon.rel = "canonical";
-  canon.href = `${CONFIG.siteUrl}/product?id=${slug(p)}`;
+  canon.href = `${CONFIG.siteUrl}/product.html?id=${slug(p)}`;
   document.head.appendChild(canon);
 
   const det = DETAILS[p.name] || {};
@@ -949,8 +936,8 @@ function renderProduct() {
       ? { title: "Requirements", items: det.requirements.map(esc) }
       : { title: "Supported Systems", items: (p.systems || []).map(esc) },
     feats.length
-      ? { title: "Media & Showcase", items: [`Videos and screenshots of ${esc(p.name)} are posted in our <a href="${discord}" ${ext}>Discord server</a>.`] }
-      : { title: "Features & Media", items: [`Full feature list and media for ${esc(p.name)} are available in our <a href="${discord}" ${ext}>Discord server</a>.`] },
+      ? { title: "Media & Showcase", items: [`Videos and screenshots of ${esc(p.name)} are posted in our ${dtext("Discord server")}.`] }
+      : { title: "Features & Media", items: [`Full feature list and media for ${esc(p.name)} are available in our ${dtext("Discord server")}.`] },
     { title: "What You Get", items: ["Product key for the plan you choose", "Loader + private setup guide", "All updates during your key length", "Support in your Discord ticket"] },
     { title: "Delivery", items: ["Pay on the website with PayPal or crypto", "Key sent in your Discord ticket"] },
   ].filter((g) => g.items.length);
@@ -961,7 +948,7 @@ function renderProduct() {
       ${feats.length > 1 ? `<div class="feat-tabs" role="tablist" aria-label="Feature groups">${feats.map((g, i) => `<button class="feat-tab" type="button" role="tab" id="ft-${i}" aria-controls="fp-${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${esc(g.title)}<span>${g.items.length}</span></button>`).join("")}</div>` : ""}
       ${feats.map((g, i) => `<div class="feat-panel" role="${feats.length > 1 ? "tabpanel" : "region"}" id="fp-${i}" ${feats.length > 1 ? `aria-labelledby="ft-${i}"` : `aria-label="${esc(g.title)}"`} ${i ? "hidden" : ""}><ul class="feat-list">${g.items.map((it) => `<li>${ICONS.check}<span>${esc(it)}</span></li>`).join("")}</ul></div>`).join("")}
     </section>` : "";
-  const gal = (typeof GALLERY !== "undefined" && GALLERY[p.name]) || [];
+  const gal = (CONFIG.gallery && typeof GALLERY !== "undefined" && GALLERY[p.name]) || [];
   const galHtml = gal.length ? `
     <section class="gal" id="gallery" aria-labelledby="gal-h">
       <h2 class="ghost-h" data-t="Gallery" id="gal-h">Gallery</h2>
@@ -982,7 +969,7 @@ function renderProduct() {
         <div class="pd-media">${coverOf(p, index)}</div>
         ${feats.length
           ? `<a class="btn btn--dark btn--block" href="#features">${ICONS.check}See all ${featCount} features</a>`
-          : `<a class="btn btn--dark btn--block" href="${discord}" ${ext}>${ICONS.chat}View Features on Discord</a>`}
+          : discord ? `<a class="btn btn--dark btn--block" href="${discord}" ${ext}>${ICONS.chat}View Features on Discord</a>` : ""}
       </div>
       <div>
         <p class="pd-label" id="variants-label">Variants</p>
@@ -994,12 +981,18 @@ function renderProduct() {
             ? `<span class="btn btn--accent" aria-disabled="true">Out of Stock</span>`
             : p.komerza
               ? `<button class="btn btn--accent" type="button" id="buy">${ICONS.bag}Buy Now</button>`
-              : `<a class="btn btn--accent" href="${esc(p.link || CONFIG.discordUrl)}" ${ext}>${ICONS.bag}Buy Now</a>`}
+              : p.link
+                ? `<a class="btn btn--accent" href="${esc(p.link)}" ${ext}>${ICONS.bag}Buy Now</a>`
+                : discord
+                  ? `<a class="btn btn--accent" href="${discord}" ${ext}>${ICONS.bag}Buy Now</a>`
+                  : `<span class="btn btn--accent" aria-disabled="true" title="Purchases are temporarily unavailable">${ICONS.bag}Buy Now</span>`}
           ${sbadge(st, "a", ' href="status.html"', "sbadge--lg")}
         </div>
         <p class="pd-note">${p.komerza
           ? `Secure checkout with PayPal or crypto. Link your Discord at checkout to unlock your private setup guide, then open a ticket with your invoice ID to receive your key for <b id="pick"></b>.`
-          : `Purchases are completed in a Discord ticket. Open one and ask for <b id="pick"></b>.`}</p>
+          : discord
+            ? `Purchases are completed in a Discord ticket. Open one and ask for <b id="pick"></b>.`
+            : `Purchases are temporarily unavailable for <b id="pick"></b>.`}</p>
         <p class="pd-guar">${ICONS.shield}<span><b>${esc(CONFIG.guarantee.title)}</b> ${esc(CONFIG.guarantee.short)} <a href="faq.html">Terms</a></span></p>
       </div>
     </div>
@@ -1075,7 +1068,7 @@ function renderProduct() {
           items: [plan.variant ? { productId: p.komerza, variantId: plan.variant } : { productId: p.komerza }],
           theme: "dark",
         }))
-        .catch(() => window.open(CONFIG.discordUrl, "_blank", "noopener")); // si Komerza no carga, al Discord
+        .catch(() => { if (CONFIG.discordUrl) window.open(CONFIG.discordUrl, "_blank", "noopener"); }); // si Komerza no carga, al Discord
     });
   }
   renderFaq($("#faq"), CONFIG.faq.slice(0, 4));
@@ -1096,41 +1089,6 @@ function loadKomerza() {
   return komerzaLoading;
 }
 
-/* ---------- Vouches de Discord (los lee el bot de 404 Services: /api/vouches) ---------- */
-function renderVouches() {
-  const host = $("#vouches");
-  if (!host || !/^https?:$/.test(location.protocol)) return;
-  fetch(API_BASE + "/api/vouches")
-    .then((r) => (r.ok && /json/.test(r.headers.get("content-type") || "") ? r.json() : null))
-    .then((d) => {
-      const list = (d && d.vouches) || [];
-      if (list.length < 3) return;                                   // con muy pocas no se muestra
-      const ago = (iso) => {
-        const s = (Date.now() - new Date(iso)) / 1000;
-        for (const [n, u] of [[86400 * 30, "month"], [86400 * 7, "week"], [86400, "day"], [3600, "hour"], [60, "minute"]])
-          if (s >= n) { const v = Math.floor(s / n); return `${v} ${u}${v > 1 ? "s" : ""} ago`; }
-        return "just now";
-      };
-      const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>';
-      const card = (v) => `
-        <figure class="vouch">
-          <div class="vouch-stars" aria-label="${v.stars || 5} out of 5">${star.repeat(v.stars || 5)}</div>
-          <blockquote>${esc(v.text)}</blockquote>
-          <figcaption>
-            ${v.avatar ? `<img src="${esc(v.avatar)}" alt="" loading="lazy" width="36" height="36">` : `<span class="vouch-av">${esc((v.author || "?")[0])}</span>`}
-            <span><b>${esc(v.author)}</b><small>${v.product ? esc(v.product) + " · " : ""}${ago(v.date)}</small></span>
-          </figcaption>
-        </figure>`;
-      const row = list.slice(0, 12);
-      host.innerHTML = `
-        <div class="vouch-head"><span class="vouch-live"><i></i>Live from our Discord</span><span>${esc(String(d.total || list.length))} vouches in #vouches</span></div>
-        <div class="vouch-track" aria-label="Customer vouches"><div class="vouch-row">${row.map(card).join("")}${row.map(card).join("").replace(/<figure class="vouch">/g, '<figure class="vouch" aria-hidden="true">')}</div></div>
-        <div class="vouch-foot"><a class="btn btn--dark" href="${discord}" ${ext}>Read every vouch on Discord</a></div>`;
-      host.hidden = false;
-    })
-    .catch(() => {});
-}
-
 /* ---------- Free Tools (free-tools.html) ---------- */
 function renderTools() {
   const host = $("#tools");
@@ -1142,7 +1100,7 @@ function renderTools() {
     dl: ico('<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/>'),
     discord: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.5 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.1 14.1 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.4-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg>',
   };
-  const discordBtn = (label) => `<a class="btn btn--accent ft-cta" href="${discord}" ${ext}>${IC.discord}<span>${label}</span></a>`;
+  const discordBtn = (label) => (discord ? `<a class="btn btn--accent ft-cta" href="${discord}" ${ext}>${IC.discord}<span>${label}</span></a>` : "");
   const mask = (v) => (v.length <= 4 ? v : v.slice(0, 2) + "*".repeat(Math.min(12, v.length - 4)) + v.slice(-2));
   const scIc = {
     web: ico('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
@@ -1155,6 +1113,7 @@ function renderTools() {
   };
   const scVal = ([label, v, secret, link, kind]) => {
     const href = link === "discord" ? CONFIG.discordUrl : link;
+    if (link === "discord" && !href) return `<div class="sc-row"><span>${esc(label)}</span><span class="sc-link">${esc(v)}</span></div>`;
     const val = href ? `<a href="${esc(href)}"${link === "discord" ? ` ${ext}` : ""} class="sc-link">${esc(v)}</a>`
       : `<button type="button" class="sc-v${kind ? " sc-" + kind : ""}"${secret ? ` data-secret="${esc(v)}"` : ""} data-raw="${esc(v)}" title="Click to copy">${esc(secret ? mask(v) : v)}</button>`;
     return `<div class="sc-row"><span>${esc(label)}</span>${val}</div>`;
@@ -1172,7 +1131,7 @@ function renderTools() {
         <div class="sc-title"><b>SERIAL CHECKER</b><small>YOUR HWID SERIALS</small></div>
         <div class="sc-win">
           <a href="index.html" aria-label="Website">${scIc.web}</a>
-          <a href="${discord}" ${ext} aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.5 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.1 14.1 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.4-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg></a>
+          ${discord ? `<a href="${discord}" ${ext} aria-label="Discord"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.5 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9 0 13.6.3 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.1 14.1 0 0 0 12 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.4-5.2-.8-9.7-3.6-13.7zM8.5 15.4c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4zm7 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4z"/></svg></a>` : ""}
           <button type="button" class="sc-min" aria-label="Minimize">${scIc.min}</button>
           <button type="button" class="sc-close" aria-label="Close">${scIc.x}</button>
         </div>
@@ -1203,7 +1162,7 @@ function renderTools() {
         <p class="ft-tag">${esc(t.tagline)}</p>
         <div class="ft-actions">
           ${t.download ? `<a class="btn btn--accent ft-cta" href="${esc(t.download)}" download>${IC.dl}<span>Download</span></a>` : discordBtn("Get it on Discord")}
-          ${t.download ? "" : `<span class="ft-where">Pinned in <b>#free-tools</b></span>`}
+          ${t.download || !discord ? "" : `<span class="ft-where">Pinned in <b>#free-tools</b></span>`}
         </div>
         <ul class="ft-facts">${t.facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       </header>
@@ -1291,7 +1250,7 @@ function renderTools() {
   ];
   const st = $("#ft-steps");
   if (st) st.innerHTML = steps.map(([h, d], i) => `<li class="ft-step" data-reveal style="--d:${i * 90}ms"><span class="ft-num">${i + 1}</span><b>${esc(h)}</b><p>${esc(d)}</p></li>`).join("")
-    + `<li class="ft-step ft-step--cta" data-reveal style="--d:270ms"><b>Ready?</b><p>All free tools in one channel.</p>${discordBtn("Join the Discord")}</li>`;
+    + (discord ? `<li class="ft-step ft-step--cta" data-reveal style="--d:270ms"><b>Ready?</b><p>All free tools in one channel.</p>${discordBtn("Join the Discord")}</li>` : "");
   const faq = $("#faq");
   if (faq && !faq.childElementCount) renderFaq(faq, TOOLS_FAQ);
   observeReveals();
@@ -1341,6 +1300,34 @@ function renderStatus() {
   $("#status-updated").textContent = `Page last updated: ${CONFIG.statusUpdated}`;
 }
 
+/* ---------- Imágenes que faltan: portada de marca en vez de icono roto ---------- */
+function fixImage(img) {
+  if (!img || img.dataset.fb) return;
+  img.dataset.fb = "1";
+  const galItem = img.closest(".gal-item");
+  if (galItem) {
+    galItem.hidden = true;
+    const gal = galItem.closest(".gal");
+    if (gal && ![...gal.querySelectorAll(".gal-item")].some((b) => !b.hidden)) gal.hidden = true;
+    return;
+  }
+  const media = img.closest(".pcard-media, .pd-media");
+  if (media) {
+    const card = media.closest(".pcard");
+    const cards = [...document.querySelectorAll(".pcard")];
+    const i = card ? Math.max(0, cards.indexOf(card)) : 0;
+    media.innerHTML = `<div class="cover-gen" style="--h:${HUES[(i + 6) % HUES.length]}"><img src="assets/logo.png" alt="" loading="lazy"></div>`;
+    return;
+  }
+  if (img.closest(".cover-gen")) { img.style.display = "none"; return; }
+  img.src = "assets/logo.png";
+  img.classList.add("img-contain");
+}
+document.addEventListener("error", (e) => { if (e.target instanceof HTMLImageElement) fixImage(e.target); }, true);
+function scanImages() {
+  document.querySelectorAll("img").forEach((img) => { if (img.complete && img.naturalWidth === 0) fixImage(img); });
+}
+
 /* ---------- Aparición al hacer scroll ---------- */
 let revealObserver;
 function observeReveals() {
@@ -1358,10 +1345,11 @@ function observeReveals() {
   els.forEach((el) => revealObserver.observe(el));
 }
 
-/* ---------- Estado en tiempo real ----------
-   _worker.js lee la web de cada proveedor y responde en /api/status.
-   Si falla o el producto no tiene proveedor público, se usa el estado escrito arriba. */
-const API_BASE = "https://api.rebornedsoftwares.cc";   // Worker del bot (reborned-bot/)
+/* ---------- Estado en tiempo real (opcional) ----------
+   Si rellenas API_BASE, tu API responde en /api/status con el estado de cada proveedor.
+   Si falla, no hay API o el producto no tiene proveedor público, se usa el estado escrito arriba. */
+// La URL base se configura arriba, en CONFIG.apiBase (vacío = sin peticiones).
+const API_BASE = CONFIG.apiBase;
 const LIVE_KEY = "rb_live_status", LIVE_TTL = 5 * 60e3;
 const liveDate = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
 function applyLive(d) {
@@ -1384,7 +1372,7 @@ try { liveCached = JSON.parse(sessionStorage.getItem(LIVE_KEY)); } catch {}
 if (liveCached && Date.now() - liveCached.t < LIVE_TTL) applyLive(liveCached.d);
 else liveCached = null;
 function fetchLive() {
-  if (liveCached || !/^https?:$/.test(location.protocol)) return;
+  if (!API_BASE || liveCached || !/^https?:$/.test(location.protocol)) return;
   fetch(API_BASE + "/api/status", { cache: "no-store" })
     .then((r) => (r.ok && /json/.test(r.headers.get("content-type") || "") ? r.json() : null))
     .then((d) => {
@@ -1406,10 +1394,11 @@ renderHeader();
 renderFooter();
 /* ---------- Estadísticas propias (sin cookies ni datos personales) ----------
    Solo cuenta: visitas (1 por sesión) y su origen, fichas vistas, clics en "Buy Now" y en Discord.
-   El bot (reborned-bot) lo suma por día y te manda un resumen diario por MD.
+   Tu API lo suma por día (endpoint /api/t).
    El origen (TikTok, YouTube, Discord, Google...) se detecta solo; no hace falta cambiar los enlaces. */
 function track(e, extra = {}) {
-  if (!/(^|\.)rebornedsoftwares\.cc$/.test(location.hostname)) return;   // las pruebas en local no cuentan
+  if (!API_BASE) return;
+  try { if (new URL(CONFIG.siteUrl).origin !== location.origin) return; } catch { return; }   // solo en tu dominio
   try {
     const body = JSON.stringify({ e, pg: page || "", ...extra });
     if (!(navigator.sendBeacon && navigator.sendBeacon(API_BASE + "/api/t", body)))
@@ -1447,18 +1436,20 @@ function track(e, extra = {}) {
     if (pr) track("view", { p: pr.name });
   }
   document.addEventListener("click", (ev) => {
-    const a = ev.target.closest && ev.target.closest('a[href*="discord.gg"], a[data-discord]');
+    const a = ev.target.closest && ev.target.closest('a[href*="discord.gg"]');
     if (a) track("discord");
   }, true);
 })();
 
-if (page === "home") { renderHome(); renderVouches(); }
+if (page === "home") renderHome();
 if (page === "products") renderCatalog();
 if (page === "product") renderProduct();
 if (page === "status") renderStatus();
 if (page === "game") renderGame();
 if (page === "tools") renderTools();
 if (page === "faq") renderFaq($("#faq"), CONFIG.faq);
-document.querySelectorAll("[data-discord]").forEach((a) => (a.href = CONFIG.discordUrl));
+wireDiscord();
+scanImages();
+addEventListener("load", scanImages);
 observeReveals();
 fetchLive();

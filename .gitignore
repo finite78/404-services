@@ -1,0 +1,5 @@
+/freebuff-sites-build/
+
+# QA screenshots and Cloudflare preview artifacts (kept on disk, not in git)
+/shots/
+/cdn-cgi/
