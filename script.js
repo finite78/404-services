@@ -1034,9 +1034,11 @@ function renderProduct() {
         </div>
         <p class="pd-note">${p.komerza
           ? `Secure checkout with PayPal or crypto. Link your Discord at checkout to unlock your private setup guide, then open a ticket with your invoice ID to receive your key for <b id="pick"></b>.`
-          : discord
-            ? `Purchases are completed in a Discord ticket. Open one and ask for <b id="pick"></b>.`
-            : `Purchases are temporarily unavailable for <b id="pick"></b>.`}</p>
+          : p.link
+            ? `Purchases are completed on the seller's site. Choose <b id="pick"></b>, then open a ticket on Discord if you need help.`
+            : discord
+              ? `Purchases are completed in a Discord ticket. Open one and ask for <b id="pick"></b>.`
+              : `Purchases are temporarily unavailable for <b id="pick"></b>.`}</p>
         <p class="pd-guar">${ICONS.shield}<span><b>${esc(CONFIG.guarantee.title)}</b> ${esc(CONFIG.guarantee.short)} <a href="faq.html">Terms</a></span></p>
       </div>
     </div>

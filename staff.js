@@ -128,6 +128,7 @@
   async function enterApp(user) {
     currentUser = user;
     hideBanner();
+    let verified = false;
     try {
       const { data: staff, error: staffError } = await sb.rpc("is_staff");
       if (staffError) throw staffError;
@@ -137,6 +138,7 @@
         showError("This account is not a staff account.");
         return;
       }
+      verified = true;
       lock.hidden = true;
       app.hidden = false;
       await loadData();
@@ -144,6 +146,11 @@
       build();
       $("#staff-title").focus();
     } catch {
+      if (!verified) {
+        showLock();
+        showError("Could not verify your staff access. Reload the page.");
+        return;
+      }
       lock.hidden = true;
       app.hidden = false;
       built = false;
