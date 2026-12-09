@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261209">
-<link rel="stylesheet" href="staff.css?v=20261215">
+<link rel="stylesheet" href="staff.css?v=20261216">
 <script src="guard.js?v=20261222"></script>
 </head>
 <body data-page="staff" class="rx-page">
@@ -93,15 +93,59 @@
           </form>
           <p class="staff-hint" id="staff-pass-msg" role="status"></p>
         </section>
+
+        <section class="staff-card" aria-labelledby="staff-manage-h">
+          <details class="staff-manage" id="staff-manage">
+            <summary id="staff-manage-h">Manage templates and checklist</summary>
+            <div class="staff-manage-body">
+              <h3>Reply templates</h3>
+              <div class="staff-manage-list" id="tpl-edit"></div>
+              <button class="btn btn--dark btn--pill" type="button" id="tpl-add">Add template</button>
+              <h3>Checklist</h3>
+              <div class="staff-manage-list" id="check-edit"></div>
+              <button class="btn btn--dark btn--pill" type="button" id="check-add">Add checklist item</button>
+              <p class="staff-error" id="manage-error" role="alert" hidden></p>
+              <p class="staff-hint" id="manage-msg" role="status"></p>
+              <button class="btn btn--accent btn--block" type="button" id="manage-save">Save content</button>
+            </div>
+          </details>
+        </section>
       </div>
     </div>
+
+    <section class="staff-card staff-products" aria-labelledby="staff-products-h">
+      <div class="staff-card-head">
+        <h2 id="staff-products-h">Products</h2>
+        <span class="staff-count" id="staff-product-count"></span>
+      </div>
+      <p class="staff-hint">The 16 built-in products stay in <code>script.js</code>. Products you add here appear on the public site after you save.</p>
+      <form class="staff-prod-form" id="staff-prod-form" novalidate>
+        <div class="staff-prod-grid">
+          <label class="staff-field">Name<input id="prod-name" type="text" maxlength="80" placeholder="Product name" required></label>
+          <label class="staff-field">Category<input id="prod-category" type="text" list="prod-cats" maxlength="40" placeholder="Valorant" required></label>
+          <label class="staff-field">Status<select id="prod-status"><option>Available</option><option>Updating</option><option>Out of stock</option></select></label>
+          <label class="staff-field">Image URL<input id="prod-image" type="url" placeholder="https://… (optional)"></label>
+          <label class="staff-field">Buy link<input id="prod-link" type="url" placeholder="https://… (optional)"></label>
+          <label class="staff-field staff-field--check"><input id="prod-featured" type="checkbox"> Featured on the home page</label>
+        </div>
+        <datalist id="prod-cats"><option>Valorant</option><option>Fortnite</option><option>Rust</option><option>Rainbow Six</option><option>Rob Run</option><option>Windows</option></datalist>
+        <label class="staff-field">Plans (one per line: <code>1 Day Key | 9.99</code>)<textarea id="prod-plans" rows="4" placeholder="1 Day Key | 9.99&#10;1 Week Key | 24.99" required></textarea></label>
+        <p class="staff-error" id="prod-error" role="alert" hidden></p>
+        <p class="staff-hint" id="prod-msg" role="status"></p>
+        <div class="staff-prod-actions">
+          <button class="btn btn--accent" type="submit" id="prod-submit">Add product</button>
+          <button class="btn btn--dark" type="button" id="prod-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div class="staff-prod-list" id="staff-prod-list"></div>
+    </section>
   </div>
 </section>
 
 </main>
 <footer id="site-footer"></footer>
-<script src="script.js?v=20261214"></script>
+<script src="script.js?v=20261216"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="staff.js?v=20261215"></script>
+<script src="staff.js?v=20261217"></script>
 </body>
 </html>

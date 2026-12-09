@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" class="js guarded">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account — 404 SERVICES</title>
+<meta name="description" content="Sign in to your 404 Services account.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=20261209">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,800&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261209">
+<link rel="stylesheet" href="account.css?v=20261216">
+<script src="guard.js?v=20261222"></script>
+</head>
+<body data-page="account" class="rx-page">
+<header id="site-header"></header>
+<main id="main">
+
+<section class="acc" id="acc-auth">
+  <div class="acc-card">
+    <span class="pill"><span class="pill-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></span>Customer account</span>
+    <h1>My <span class="accent">Account</span></h1>
+    <p class="acc-sub">Sign in to manage your details, or create an account in a few seconds.</p>
+    <div class="acc-tabs" role="group" aria-label="Account mode">
+      <button class="acc-tab" type="button" data-mode="in" aria-pressed="true">Sign in</button>
+      <button class="acc-tab" type="button" data-mode="up" aria-pressed="false">Create account</button>
+    </div>
+    <form class="acc-form" id="acc-form" novalidate>
+      <label class="sr-only" for="acc-email">Email</label>
+      <input id="acc-email" type="email" placeholder="Email" autocomplete="email" spellcheck="false" required>
+      <label class="sr-only" for="acc-password">Password</label>
+      <input id="acc-password" type="password" placeholder="Password (10+ characters)" autocomplete="current-password" minlength="10" required>
+      <div id="acc-name-field" hidden>
+        <label class="sr-only" for="acc-display">Display name</label>
+        <input id="acc-display" type="text" placeholder="Display name (optional)" maxlength="40" autocomplete="nickname">
+      </div>
+      <button class="btn btn--accent btn--block" type="submit" id="acc-submit">Sign in</button>
+    </form>
+    <p class="acc-error" id="acc-error" role="alert" hidden></p>
+    <p class="acc-msg" id="acc-msg" role="status"></p>
+    <p class="acc-note">Forgot your password? Open a ticket on our Discord. Staff accounts use the <a href="staff.html">staff portal</a>.</p>
+  </div>
+</section>
+
+<section class="acc acc-app" id="acc-app" hidden>
+  <div class="acc-card">
+    <span class="pill">Signed in</span>
+    <h1>My <span class="accent">Account</span></h1>
+    <p class="acc-sub" id="acc-hello"></p>
+    <div class="acc-block">
+      <h2>Profile</h2>
+      <p class="acc-line"><span>Email</span><b id="acc-user-email"></b></p>
+      <form class="acc-form" id="acc-profile-form">
+        <label class="sr-only" for="acc-name">Display name</label>
+        <input id="acc-name" type="text" placeholder="Display name" maxlength="40" autocomplete="nickname">
+        <button class="btn btn--dark" type="submit">Save name</button>
+      </form>
+      <p class="acc-msg" id="acc-profile-msg" role="status"></p>
+    </div>
+    <div class="acc-block">
+      <h2>Password</h2>
+      <form class="acc-form" id="acc-pass-form">
+        <label class="sr-only" for="acc-new-pass">New password</label>
+        <input id="acc-new-pass" type="password" placeholder="New password (10+ characters)" autocomplete="new-password" minlength="10" required>
+        <label class="sr-only" for="acc-new-pass2">Confirm new password</label>
+        <input id="acc-new-pass2" type="password" placeholder="Confirm new password" autocomplete="new-password" minlength="10" required>
+        <button class="btn btn--dark" type="submit">Update password</button>
+      </form>
+      <p class="acc-msg" id="acc-pass-msg" role="status"></p>
+    </div>
+    <div class="acc-actions">
+      <button class="btn btn--accent" type="button" id="acc-signout">Sign out</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="site-footer"></footer>
+<script src="script.js?v=20261216"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="account.js?v=20261216"></script>
+</body>
+</html>

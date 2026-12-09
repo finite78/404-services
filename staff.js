@@ -28,6 +28,25 @@
   const newPass = $("#staff-new-pass");
   const newPass2 = $("#staff-new-pass2");
   const passMsg = $("#staff-pass-msg");
+  const prodForm = $("#staff-prod-form");
+  const prodName = $("#prod-name");
+  const prodCategory = $("#prod-category");
+  const prodStatus = $("#prod-status");
+  const prodImage = $("#prod-image");
+  const prodLink = $("#prod-link");
+  const prodFeatured = $("#prod-featured");
+  const prodPlans = $("#prod-plans");
+  const prodError = $("#prod-error");
+  const prodMsg = $("#prod-msg");
+  const prodSubmit = $("#prod-submit");
+  const prodCancel = $("#prod-cancel");
+  const prodList = $("#staff-prod-list");
+  const prodCount = $("#staff-product-count");
+  const tplEdit = $("#tpl-edit");
+  const checkEdit = $("#check-edit");
+  const manageError = $("#manage-error");
+  const manageMsg = $("#manage-msg");
+  const manageSave = $("#manage-save");
 
   let sb = null;
   let currentUser = null;
@@ -39,6 +58,8 @@
   let saveTimer = null;
   let saving = false;
   let saveAgain = false;
+  let siteProducts = [];
+  let editingProduct = null;
 
   if (window.supabase && typeof window.supabase.createClient === "function") {
     sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -83,6 +104,21 @@
     passMsg.textContent = "";
     $("#staff-copy-status").textContent = "Copy status lines";
     $("#staff-copy-status").removeAttribute("data-label");
+    siteProducts = [];
+    editingProduct = null;
+    prodList.innerHTML = "";
+    prodCount.textContent = "";
+    prodForm.reset();
+    prodSubmit.textContent = "Add product";
+    prodCancel.hidden = true;
+    prodError.hidden = true;
+    prodMsg.textContent = "";
+    tplEdit.innerHTML = "";
+    checkEdit.innerHTML = "";
+    manageError.hidden = true;
+    manageMsg.textContent = "";
+    manageSave.disabled = false;
+    $("#staff-manage").open = false;
     form.reset();
     clearError();
     setBusy(false);
@@ -91,14 +127,25 @@
 
   async function enterApp(user) {
     currentUser = user;
-    lock.hidden = true;
-    app.hidden = false;
     hideBanner();
     try {
+      const { data: staff, error: staffError } = await sb.rpc("is_staff");
+      if (staffError) throw staffError;
+      if (staff !== true) {
+        try { await sb.auth.signOut(); } catch {}
+        showLock();
+        showError("This account is not a staff account.");
+        return;
+      }
+      lock.hidden = true;
+      app.hidden = false;
       await loadData();
+      await loadProducts();
       build();
       $("#staff-title").focus();
     } catch {
+      lock.hidden = true;
+      app.hidden = false;
       built = false;
       showBanner("Could not load staff data. Check your connection and reload the page.");
     }
@@ -205,6 +252,7 @@
     renderTemplates();
     renderChecklist();
     renderLinks();
+    renderManage();
   }
 
   function renderStats() {
@@ -281,6 +329,226 @@
       .join("");
   }
 
+  /* ---------- Products (Supabase site_products) ---------- */
+  const slugify = (name) => String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+  async function loadProducts() {
+    if (!sb || !currentUser) return;
+    try {
+      const { data, error: productError } = await sb.from("site_products")
+        .select("id,slug,name,category,data,sort,active")
+        .order("sort", { ascending: true })
+        .order("created_at", { ascending: true });
+      if (productError) {
+        prodError.textContent = "Could not load products.";
+        prodError.hidden = false;
+        return;
+      }
+      siteProducts = data || [];
+      renderProductAdmin();
+    } catch {
+      prodError.textContent = "Could not load products. Check your connection.";
+      prodError.hidden = false;
+    }
+  }
+
+  function renderProductAdmin() {
+    prodCount.textContent = siteProducts.length ? `${siteProducts.length} added` : "";
+    if (!siteProducts.length) {
+      prodList.innerHTML = '<p class="staff-hint">No added products yet.</p>';
+      return;
+    }
+    prodList.innerHTML = siteProducts.map((row) => {
+      const p = row.data || {};
+      const plans = Array.isArray(p.plans) ? p.plans : [];
+      const from = plans.length ? Math.min(...plans.map((x) => Number(x.price) || 0)) : 0;
+      return `<div class="staff-prod-row">
+        <div><b>${esc(row.name)}</b><small>${esc(row.category)} · ${plans.length} plan${plans.length === 1 ? "" : "s"} · from €${from.toFixed(2)}</small></div>
+        <div class="staff-prod-row-actions">
+          <button type="button" data-edit="${row.id}">Edit</button>
+          <button type="button" data-del="${row.id}">Delete</button>
+        </div>
+      </div>`;
+    }).join("");
+  }
+
+  function resetProductForm() {
+    editingProduct = null;
+    prodForm.reset();
+    prodSubmit.textContent = "Add product";
+    prodCancel.hidden = true;
+    prodError.hidden = true;
+    prodMsg.textContent = "";
+  }
+
+  function editProduct(id) {
+    const row = siteProducts.find((p) => p.id === id);
+    if (!row) return;
+    const p = row.data || {};
+    editingProduct = id;
+    prodName.value = row.name || p.name || "";
+    prodCategory.value = row.category || p.category || "Windows";
+    prodStatus.value = p.status || "Available";
+    prodImage.value = p.image || "";
+    prodLink.value = p.link || "";
+    prodFeatured.checked = !!p.featured;
+    prodPlans.value = (Array.isArray(p.plans) ? p.plans : []).map((x) => `${x.label} | ${x.price}`).join("\n");
+    prodSubmit.textContent = "Save changes";
+    prodCancel.hidden = false;
+    prodError.hidden = true;
+    prodMsg.textContent = "";
+    $("#staff-products-h").scrollIntoView({ behavior: "smooth", block: "start" });
+    prodName.focus();
+  }
+
+  async function saveProduct(e) {
+    e.preventDefault();
+    if (!sb || !currentUser) return;
+    prodError.hidden = true;
+    prodMsg.textContent = "";
+    const name = prodName.value.trim();
+    const category = prodCategory.value.trim();
+    const status = prodStatus.value;
+    const image = prodImage.value.trim();
+    const link = prodLink.value.trim();
+    const featured = prodFeatured.checked;
+    const fail = (msg) => { prodError.textContent = msg; prodError.hidden = false; };
+    if (!name) return fail("Enter a product name.");
+    if (!category) return fail("Enter a category.");
+    const raw = prodPlans.value.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!raw.length) return fail("Add at least one plan.");
+    const plans = [];
+    for (const line of raw) {
+      const [label, price] = line.split("|").map((s) => s.trim());
+      const n = Number(price);
+      if (!label || !Number.isFinite(n) || n <= 0) return fail(`Invalid plan: "${line}". Use: 1 Day Key | 9.99`);
+      plans.push({ label, price: Math.round(n * 100) / 100, variant: "" });
+    }
+    const slug = slugify(name);
+    if (!slug) return fail("Use letters or numbers in the name.");
+    const isUrl = (v) => { try { const u = new URL(v); return u.protocol === "https:" || u.protocol === "http:"; } catch { return false; } };
+    if (image && !isUrl(image)) return fail("Enter a valid image URL (https://…).");
+    if (link && !isUrl(link)) return fail("Enter a valid buy link (https://…).");
+    const clash = list.some((p) => slugify(p.name) === slug && (!editingProduct || p.name !== name))
+      || siteProducts.some((p) => p.slug === slug && p.id !== editingProduct);
+    if (clash) return fail("A product with this name already exists.");
+    const data = {
+      name, category, status, image, link, komerza: "", featured,
+      systems: typeof SYSTEMS !== "undefined" ? SYSTEMS : ["Windows 10 & 11 (All Winver)", "AMD & Intel Processors"],
+      features: [],
+      plans
+    };
+    prodSubmit.disabled = true;
+    const now = new Date().toISOString();
+    let error;
+    try {
+      if (editingProduct) {
+        ({ error } = await sb.from("site_products").update({ name, category, slug, data, updated_at: now }).eq("id", editingProduct));
+      } else {
+        const sort = siteProducts.reduce((m, p) => Math.max(m, p.sort || 0), 100) + 1;
+        ({ error } = await sb.from("site_products").insert({ name, category, slug, data, sort, active: true }));
+      }
+    } catch {
+      prodSubmit.disabled = false;
+      return fail("Could not save the product. Check your connection.");
+    }
+    prodSubmit.disabled = false;
+    if (error) return fail(error.message || "Could not save the product.");
+    prodMsg.textContent = "Saved. Reloading…";
+    setTimeout(() => location.reload(), 900);
+  }
+
+  async function deleteProduct(id) {
+    const row = siteProducts.find((p) => p.id === id);
+    if (!row) return;
+    if (!confirm(`Delete "${row.name}"? This removes it from the site.`)) return;
+    let error;
+    try {
+      ({ error } = await sb.from("site_products").delete().eq("id", id));
+    } catch {
+      prodError.textContent = "Could not delete the product. Check your connection.";
+      prodError.hidden = false;
+      return;
+    }
+    if (error) {
+      prodError.textContent = error.message || "Could not delete the product.";
+      prodError.hidden = false;
+      return;
+    }
+    location.reload();
+  }
+
+  /* ---------- Templates and checklist editor ---------- */
+  function renderManage() {
+    tplEdit.innerHTML = templates.length ? templates.map((t) => `
+      <div class="staff-manage-row">
+        <input class="manage-title" type="text" value="${esc(t.title)}" placeholder="Template title" aria-label="Template title">
+        <textarea class="manage-text" rows="3" placeholder="Template text" aria-label="Template text">${esc(t.text)}</textarea>
+        <button class="staff-manage-remove" type="button" data-remove-tpl="1">Remove</button>
+      </div>`).join("") : '<p class="staff-hint">No templates.</p>';
+    checkEdit.innerHTML = checks.length ? checks.map((t) => `
+      <div class="staff-manage-row staff-manage-row--check">
+        <input class="manage-check-text" type="text" value="${esc(t)}" placeholder="Checklist item" aria-label="Checklist item">
+        <button class="staff-manage-remove" type="button" data-remove-check="1">Remove</button>
+      </div>`).join("") : '<p class="staff-hint">No checklist items.</p>';
+  }
+
+  function addTemplateRow() {
+    const row = document.createElement("div");
+    row.className = "staff-manage-row";
+    row.innerHTML = `<input class="manage-title" type="text" placeholder="Template title" aria-label="Template title">
+      <textarea class="manage-text" rows="3" placeholder="Template text" aria-label="Template text"></textarea>
+      <button class="staff-manage-remove" type="button" data-remove-tpl="1">Remove</button>`;
+    tplEdit.querySelector(".staff-hint")?.remove();
+    tplEdit.appendChild(row);
+    row.querySelector(".manage-title").focus();
+  }
+
+  function addCheckRow() {
+    const row = document.createElement("div");
+    row.className = "staff-manage-row staff-manage-row--check";
+    row.innerHTML = `<input class="manage-check-text" type="text" placeholder="Checklist item" aria-label="Checklist item">
+      <button class="staff-manage-remove" type="button" data-remove-check="1">Remove</button>`;
+    checkEdit.querySelector(".staff-hint")?.remove();
+    checkEdit.appendChild(row);
+    row.querySelector(".manage-check-text").focus();
+  }
+
+  async function saveContent() {
+    if (!sb || !currentUser) return;
+    manageError.hidden = true;
+    manageMsg.textContent = "";
+    const tpls = [...tplEdit.querySelectorAll(".staff-manage-row")].map((row) => ({
+      title: row.querySelector(".manage-title").value.trim(),
+      text: row.querySelector(".manage-text").value.trim()
+    })).filter((t) => t.title && t.text);
+    const items = [...checkEdit.querySelectorAll(".staff-manage-row")].map((row) => row.querySelector(".manage-check-text").value.trim()).filter(Boolean);
+    if (!tpls.length) { manageError.textContent = "Add at least one template."; manageError.hidden = false; return; }
+    if (!items.length) { manageError.textContent = "Add at least one checklist item."; manageError.hidden = false; return; }
+    manageSave.disabled = true;
+    let error;
+    try {
+      ({ error } = await sb.from("staff_content").update({ templates: tpls, checklist: items, updated_at: new Date().toISOString() }).eq("id", "default"));
+    } catch {
+      manageSave.disabled = false;
+      manageError.textContent = "Could not save the content. Check your connection.";
+      manageError.hidden = false;
+      return;
+    }
+    manageSave.disabled = false;
+    if (error) {
+      manageError.textContent = error.message || "Could not save the content.";
+      manageError.hidden = false;
+      return;
+    }
+    templates = tpls;
+    checks = items;
+    renderTemplates();
+    renderChecklist();
+    renderManage();
+    manageMsg.textContent = "Saved.";
+  }
+
   async function copy(text, btn) {
     try {
       await navigator.clipboard.writeText(text);
@@ -332,6 +600,24 @@
 
   $("#staff-copy-status").addEventListener("click", (e) => copy($("#staff-json").value, e.currentTarget));
   $("#staff-reset-check").addEventListener("click", resetChecklist);
+
+  prodForm.addEventListener("submit", saveProduct);
+  prodCancel.addEventListener("click", resetProductForm);
+  prodList.addEventListener("click", (e) => {
+    const edit = e.target.closest("[data-edit]");
+    const del = e.target.closest("[data-del]");
+    if (edit) editProduct(edit.dataset.edit);
+    else if (del) deleteProduct(del.dataset.del);
+  });
+  $("#tpl-add").addEventListener("click", addTemplateRow);
+  $("#check-add").addEventListener("click", addCheckRow);
+  tplEdit.addEventListener("click", (e) => {
+    if (e.target.closest("[data-remove-tpl]")) e.target.closest(".staff-manage-row").remove();
+  });
+  checkEdit.addEventListener("click", (e) => {
+    if (e.target.closest("[data-remove-check]")) e.target.closest(".staff-manage-row").remove();
+  });
+  manageSave.addEventListener("click", saveContent);
 
   passForm.addEventListener("submit", async (e) => {
     e.preventDefault();

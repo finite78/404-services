@@ -518,6 +518,7 @@ const NAV = [
   { id: "tools", label: "Free Tools", href: "free-tools.html" },
   { id: "guides", label: "Guides", href: "guides.html" },
   { id: "faq", label: "FAQ", href: "faq.html" },
+  { id: "account", label: "Account", href: "account.html" },
 ];
 
 const ST = {
@@ -559,6 +560,36 @@ const fromPrice = (p) => (p.plans && p.plans.length ? Math.min(...p.plans.map((x
 const slug = (p) => p.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const urlOf = (p) => `product.html?id=${slug(p)}`;
 const page = document.body.dataset.page;
+const SB_URL = "https://revaqphykwrawrdhbhpt.supabase.co";
+const SB_KEY = "sb_publishable_t4kwllt0l6GkzXYZltiMdA_h_zGcRn1";
+
+// Productos añadidos desde el panel de staff (Supabase). Si falla, la web
+// sigue con los productos de script.js.
+async function loadSiteProducts() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 1500);
+  try {
+    const res = await fetch(`${SB_URL}/rest/v1/site_products?select=slug,data&active=eq.true&order=sort.asc,created_at.asc`, {
+      headers: { apikey: SB_KEY },
+      cache: "no-store",
+      signal: ctrl.signal
+    });
+    if (!res.ok) return;
+    const rows = await res.json();
+    const seen = new Set(products.map((p) => slug(p)));
+    for (const row of rows) {
+      const p = row.data;
+      if (!p || !p.name) continue;
+      const key = row.slug || slug(p);
+      if (seen.has(key)) continue;
+      p.fromDb = true;
+      products.push(p);
+      seen.add(key);
+    }
+  } catch {} finally { clearTimeout(timer); }
+}
+
 // acepta "discord.gg/xyz" o "https://discord.gg/xyz"
 const fullUrl = (u) => {
   u = String(u || "").trim();
@@ -723,7 +754,7 @@ function renderHome() {
 
   if ($("#hero-title")) renderHero(h);
 
-  const featured = products.filter((p) => p.featured);
+  const featured = products.filter((p) => p.featured).sort((a, b) => (b.fromDb ? 1 : 0) - (a.fromDb ? 1 : 0));
   $("#featured").innerHTML = (featured.length ? featured : products).slice(0, 3).map(productCard).join("");
 
   const sample = products[0] ? products[0].name : "your product";
@@ -1403,8 +1434,7 @@ function fetchLive() {
 }
 
 /* ---------- Arranque ---------- */
-renderHeader();
-renderFooter();
+/* Header and footer render after the added products load. */
 /* ---------- Estadísticas propias (sin cookies ni datos personales) ----------
    Solo cuenta: visitas (1 por sesión) y su origen, fichas vistas, clics en "Buy Now" y en Discord.
    Tu API lo suma por día (endpoint /api/t).
@@ -1443,26 +1473,32 @@ function track(e, extra = {}) {
     }
     track("visit", { src });
   }
-  if (page === "product") {
-    const id = new URLSearchParams(location.search).get("id");
-    const pr = products.find((x) => slug(x) === id);
-    if (pr) track("view", { p: pr.name });
-  }
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest && ev.target.closest('a[href*="discord.gg"]');
     if (a) track("discord");
   }, true);
 })();
 
-if (page === "home") renderHome();
-if (page === "products") renderCatalog();
-if (page === "product") renderProduct();
-if (page === "status") renderStatus();
-if (page === "game") renderGame();
-if (page === "tools") renderTools();
-if (page === "faq") renderFaq($("#faq"), CONFIG.faq);
-wireDiscord();
-scanImages();
-addEventListener("load", scanImages);
-observeReveals();
+async function start() {
+  renderHeader();
+  await loadSiteProducts();
+  renderFooter();
+  if (page === "home") renderHome();
+  if (page === "products") renderCatalog();
+  if (page === "product") renderProduct();
+  if (page === "status") renderStatus();
+  if (page === "game") renderGame();
+  if (page === "tools") renderTools();
+  if (page === "faq") renderFaq($("#faq"), CONFIG.faq);
+  if (page === "product") {
+    const id = new URLSearchParams(location.search).get("id");
+    const pr = products.find((x) => slug(x) === id);
+    if (pr) track("view", { p: pr.name });
+  }
+  wireDiscord();
+  scanImages();
+  addEventListener("load", scanImages);
+  observeReveals();
+}
+start();
 fetchLive();
