@@ -1,13 +1,13 @@
 /* ==========================================================================
    404 SERVICES — Welcome Spin (tragaperras 1x3 para nuevos visitantes)
-   Usa los mismos colores y fuentes que style.css (--red, --orange, --grad…)
+   Usa los mismos colores y fuentes que style.css (--accent, --accent-2, --grad…)
    ========================================================================== */
 @property --sp-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 .sp-overlay {
   --th: 86px;                                   /* alto de cada símbolo */
   position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 16px; overflow-y: auto;
-  background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(225, 29, 72, 0.16), transparent 70%), rgba(5, 5, 5, 0.74);
+  background: radial-gradient(ellipse 70% 55% at 50% 40%, rgba(37, 99, 235, 0.16), transparent 70%), rgba(5, 5, 5, 0.74);
   -webkit-backdrop-filter: blur(10px) saturate(1.2); backdrop-filter: blur(10px) saturate(1.2);
   opacity: 0; visibility: hidden; transition: opacity 0.45s ease, visibility 0s linear 0.45s;
 }
@@ -17,9 +17,9 @@
 /* ---------- Máquina ---------- */
 .sp-machine {
   position: relative; width: min(100%, 460px); border-radius: 26px; padding: 1px;
-  background: conic-gradient(from var(--sp-a), rgba(255, 255, 255, 0.06), #e11d48 12%, #f43f5e 20%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0.06) 62%, #f43f5e 76%, rgba(255, 255, 255, 0.06) 88%);
+  background: conic-gradient(from var(--sp-a), rgba(255, 255, 255, 0.06), #2563eb 12%, #3b82f6 20%, rgba(255, 255, 255, 0.06) 34%, rgba(255, 255, 255, 0.06) 62%, #3b82f6 76%, rgba(255, 255, 255, 0.06) 88%);
   animation: sp-rot 6s linear infinite;
-  box-shadow: 0 40px 120px -30px rgba(225, 29, 72, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  box-shadow: 0 40px 120px -30px rgba(37, 99, 235, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
   transform: translateY(26px) scale(0.94); opacity: 0;
   transition: transform 0.7s cubic-bezier(0.2, 1.2, 0.3, 1), opacity 0.5s ease;
 }
@@ -30,7 +30,7 @@
 .sp-inner {
   position: relative; overflow: hidden; border-radius: 25px; padding: 30px 26px 24px;
   background:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(225, 29, 72, 0.32), transparent 70%),
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37, 99, 235, 0.32), transparent 70%),
     linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 22px 22px,
     linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 22px 22px,
     #0c0c0c;
@@ -48,7 +48,7 @@
 .sp-head { text-align: center; margin-bottom: 22px; }
 .sp-kicker {
   display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; margin-bottom: 14px;
-  border: 1px solid rgba(244, 63, 94, 0.35); border-radius: 999px; background: rgba(225, 29, 72, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 999px; background: rgba(37, 99, 235, 0.1);
   font: 600 11px/1 var(--font-body); letter-spacing: 0.18em; color: var(--tint); text-transform: uppercase;
 }
 .sp-kicker img { height: 12px; width: auto; }
@@ -63,18 +63,18 @@
 .sp-frame {
   position: relative; padding: 16px 14px; border-radius: 20px;
   background: linear-gradient(180deg, #161616, #0d0d0d); border: 1px solid var(--line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -20px 40px -20px rgba(225, 29, 72, 0.25);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -20px 40px -20px rgba(37, 99, 235, 0.25);
 }
 .sp-bulbs { position: absolute; left: 18px; right: 18px; display: flex; justify-content: space-between; pointer-events: none; }
 .sp-bulbs.top { top: 5px; } .sp-bulbs.bot { bottom: 5px; }
 .sp-bulbs i {
-  width: 5px; height: 5px; border-radius: 50%; background: #3a1018;
+  width: 5px; height: 5px; border-radius: 50%; background: #10203a;
   animation: sp-bulb 1.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.12s);
 }
 .sp-machine.spinning .sp-bulbs i { animation-duration: 0.45s; }
 .sp-machine.won .sp-bulbs i { animation: sp-flash 0.32s steps(1) 8; animation-delay: 0s; }
-@keyframes sp-bulb { 0%, 100% { background: #3a1018; box-shadow: none; } 45% { background: #f43f5e; box-shadow: 0 0 8px 2px rgba(244, 63, 94, 0.8); } }
-@keyframes sp-flash { 0% { background: #fff; box-shadow: 0 0 10px 3px rgba(255, 196, 207, 0.95); } 50% { background: #3a1018; box-shadow: none; } }
+@keyframes sp-bulb { 0%, 100% { background: #10203a; box-shadow: none; } 45% { background: #3b82f6; box-shadow: 0 0 8px 2px rgba(59, 130, 246, 0.8); } }
+@keyframes sp-flash { 0% { background: #fff; box-shadow: 0 0 10px 3px rgba(191, 219, 254, 0.95); } 50% { background: #10203a; box-shadow: none; } }
 
 /* ---------- Rodillos ---------- */
 .sp-reels { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -99,28 +99,28 @@
 .sp-sym img { height: 30px; width: auto; opacity: 0.9; }
 .sp-sym.hot { color: #fff; }
 .sp-sym.hot b { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sp-sym.win { transform: scale(1.14); text-shadow: 0 0 22px rgba(244, 63, 94, 0.9); }
-.sp-sym.win img { filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.9)); }
+.sp-sym.win { transform: scale(1.14); text-shadow: 0 0 22px rgba(59, 130, 246, 0.9); }
+.sp-sym.win img { filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.9)); }
 
 /* línea de premio */
 .sp-line {
   position: absolute; left: -6px; right: -6px; top: 50%; height: var(--th); transform: translateY(-50%); z-index: 3; pointer-events: none;
-  border-top: 1px solid rgba(244, 63, 94, 0.35); border-bottom: 1px solid rgba(244, 63, 94, 0.35);
-  background: linear-gradient(90deg, rgba(225, 29, 72, 0.14), transparent 18%, transparent 82%, rgba(225, 29, 72, 0.14));
+  border-top: 1px solid rgba(59, 130, 246, 0.35); border-bottom: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.14), transparent 18%, transparent 82%, rgba(37, 99, 235, 0.14));
   transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .sp-line::before, .sp-line::after {
   content: ""; position: absolute; top: 50%; width: 0; height: 0; transform: translateY(-50%);
   border: 8px solid transparent;
 }
-.sp-line::before { left: -10px; border-left-color: #f43f5e; filter: drop-shadow(0 0 6px #e11d48); }
-.sp-line::after { right: -10px; border-right-color: #f43f5e; filter: drop-shadow(0 0 6px #e11d48); }
+.sp-line::before { left: -10px; border-left-color: #3b82f6; filter: drop-shadow(0 0 6px #2563eb); }
+.sp-line::after { right: -10px; border-right-color: #3b82f6; filter: drop-shadow(0 0 6px #2563eb); }
 .sp-machine.won .sp-line {
-  border-color: #f43f5e; animation: sp-line 0.5s ease-in-out 4;
-  background: linear-gradient(90deg, rgba(225, 29, 72, 0.32), rgba(225, 29, 72, 0.08) 30%, rgba(225, 29, 72, 0.08) 70%, rgba(225, 29, 72, 0.32));
+  border-color: #3b82f6; animation: sp-line 0.5s ease-in-out 4;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.32), rgba(37, 99, 235, 0.08) 30%, rgba(37, 99, 235, 0.08) 70%, rgba(37, 99, 235, 0.32));
 }
-@keyframes sp-line { 50% { box-shadow: 0 0 34px 2px rgba(225, 29, 72, 0.7); } }
-.sp-reel.near { box-shadow: inset 0 0 0 1px rgba(244, 63, 94, 0.6), 0 0 26px -4px rgba(225, 29, 72, 0.8), inset 0 10px 18px -8px #000, inset 0 -10px 18px -8px #000; }
+@keyframes sp-line { 50% { box-shadow: 0 0 34px 2px rgba(37, 99, 235, 0.7); } }
+.sp-reel.near { box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.6), 0 0 26px -4px rgba(37, 99, 235, 0.8), inset 0 10px 18px -8px #000, inset 0 -10px 18px -8px #000; }
 
 /* ---------- Palanca ---------- */
 .sp-lever {
@@ -134,9 +134,9 @@
 }
 .sp-lever .knob {
   position: absolute; left: 50%; top: -14px; width: 26px; height: 26px; margin-left: -13px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffc4cf, #f43f5e 40%, #9f1239); box-shadow: 0 0 18px rgba(244, 63, 94, 0.7);
+  background: radial-gradient(circle at 35% 30%, #bfdbfe, #3b82f6 40%, #1e40af); box-shadow: 0 0 18px rgba(59, 130, 246, 0.7);
 }
-.sp-lever:hover .knob { box-shadow: 0 0 26px rgba(244, 63, 94, 1); }
+.sp-lever:hover .knob { box-shadow: 0 0 26px rgba(59, 130, 246, 1); }
 .sp-lever.pull .arm { transform: scaleY(-0.55); transition-duration: 0.18s; transition-timing-function: ease-in; }
 .sp-lever:disabled { cursor: default; }
 @media (max-width: 560px) { .sp-lever { display: none; } }
@@ -146,7 +146,7 @@
 .sp-spin {
   position: relative; overflow: hidden; width: 100%; height: 54px; border: 0; border-radius: 12px; cursor: pointer;
   background: var(--grad); color: #fff; font: 700 15px/1 var(--font-title); letter-spacing: 0.22em; text-transform: uppercase;
-  box-shadow: 0 12px 36px -10px rgba(225, 29, 72, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  box-shadow: 0 12px 36px -10px rgba(37, 99, 235, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.25);
   transition: transform 0.15s, box-shadow 0.25s, filter 0.25s;
 }
 .sp-spin::after {
@@ -154,14 +154,14 @@
   background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); animation: sp-shine 2.6s ease-in-out infinite;
 }
 @keyframes sp-shine { 60%, 100% { left: 130%; } }
-.sp-spin:hover { box-shadow: 0 16px 44px -8px rgba(225, 29, 72, 1), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.sp-spin:hover { box-shadow: 0 16px 44px -8px rgba(37, 99, 235, 1), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
 .sp-spin:active { transform: scale(0.98); }
 .sp-spin:disabled { filter: saturate(0.4) brightness(0.7); cursor: default; }
 .sp-spin:disabled::after { display: none; }
 .sp-note { margin-top: 12px; text-align: center; font-size: 12px; color: var(--dim); }
 .sp-odds { display: flex; justify-content: center; gap: 6px; margin-top: 14px; flex-wrap: wrap; }
 .sp-odds span { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, 0.02); }
-.sp-odds span.j { color: var(--tint); border-color: rgba(244, 63, 94, 0.35); }
+.sp-odds span.j { color: var(--tint); border-color: rgba(59, 130, 246, 0.35); }
 
 .sp-prize { display: none; text-align: center; }
 .sp-machine.revealed .sp-prize { display: block; animation: sp-up 0.6s cubic-bezier(0.2, 1.2, 0.3, 1) both; }
@@ -171,11 +171,11 @@
 .sp-amount {
   margin: 6px 0 14px; font-family: "Anybody", var(--font-title); font-stretch: 150%; font-weight: 800; font-size: 44px; line-height: 1;
   background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 24px rgba(225, 29, 72, 0.55));
+  filter: drop-shadow(0 0 24px rgba(37, 99, 235, 0.55));
 }
 .sp-code {
   display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 12px;
-  border: 1px dashed rgba(244, 63, 94, 0.55); background: rgba(225, 29, 72, 0.07);
+  border: 1px dashed rgba(59, 130, 246, 0.55); background: rgba(37, 99, 235, 0.07);
 }
 .sp-code output { flex: 1; text-align: left; font: 700 20px/1 var(--font-title); letter-spacing: 0.2em; color: #fff; }
 .sp-copy { height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: #fff; color: #000; font: 600 13px/1 var(--font-body); cursor: pointer; transition: background 0.2s, transform 0.15s; }
@@ -189,9 +189,9 @@
 .sp-chip {
   position: fixed; left: 16px; bottom: 16px; z-index: 90; display: inline-flex; align-items: center; gap: 10px;
   height: 46px; padding: 0 8px 0 14px; border-radius: 999px; cursor: pointer;
-  background: rgba(14, 14, 14, 0.86); border: 1px solid rgba(244, 63, 94, 0.4); color: #fff;
+  background: rgba(14, 14, 14, 0.86); border: 1px solid rgba(59, 130, 246, 0.4); color: #fff;
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  box-shadow: 0 14px 40px -12px rgba(225, 29, 72, 0.7); font: 600 13px/1 var(--font-body);
+  box-shadow: 0 14px 40px -12px rgba(37, 99, 235, 0.7); font: 600 13px/1 var(--font-body);
   transform: translateY(90px); transition: transform 0.6s cubic-bezier(0.2, 1.3, 0.3, 1);
 }
 .sp-chip.show { transform: none; }
@@ -200,7 +200,7 @@
 .sp-chip b { font-family: var(--font-title); letter-spacing: 0.12em; }
 .sp-chip .x { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; color: var(--dim); }
 .sp-chip .x:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
-@keyframes sp-pulse { 50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0.18); } }
+@keyframes sp-pulse { 50% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.18); } }
 
 @media (max-width: 480px) {
   .sp-overlay { --th: 74px; }

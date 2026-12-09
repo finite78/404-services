@@ -424,7 +424,7 @@ const GALLERY = {
 const TOOLS = [
   {
     id: "reborned-sc", name: "404 Services SC", kind: "Serial Checker", version: "1.0", size: "480 KB",
-    os: "Win 10 / 11 · x64", icon: "assets/tools/reborned-sc-icon.svg", download: "",
+    os: "Win 10 / 11 · x64", icon: "assets/tools/reborned-sc-icon.svg?v=20261209", download: "",
     tagline: "Every hardware ID on your PC. Hide them in one click.",
     shots: [
       { label: "Serials", src: "assets/tools/reborned-sc-serials.webp" },
@@ -657,7 +657,7 @@ function renderFooter() {
 }
 
 /* ---------- Tarjeta de producto (toda la tarjeta enlaza a su ficha) ---------- */
-const HUES = [348, 356, 342, 352, 338, 0];
+const HUES = [212, 220, 205, 226, 198, 214];
 function coverOf(p, i) {
   return p.image
     ? `<img src="${esc(p.image)}" alt="" loading="lazy">`

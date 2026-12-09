@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="404 Services">
   <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#e11d48" stroke-opacity=".6" stroke-width="1.5"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#2563eb" stroke-opacity=".6" stroke-width="1.5"/>
   <text x="32" y="41" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="-.5" text-anchor="middle" fill="#ffffff">404</text>
-  <circle cx="32" cy="49" r="2" fill="#e11d48"/>
+  <circle cx="32" cy="49" r="2" fill="#2563eb"/>
 </svg>

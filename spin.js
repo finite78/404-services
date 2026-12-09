@@ -257,7 +257,7 @@
     const ctx = canvas.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2);
     const W = (canvas.width = innerWidth * dpr), H = (canvas.height = innerHeight * dpr);
     const r = machine.getBoundingClientRect(), cx = (r.left + r.width / 2) * dpr, cy = (r.top + r.height * 0.45) * dpr;
-    const cols = ["#e11d48", "#f43f5e", "#fb7185", "#ffc4cf", "#ffffff"];
+    const cols = ["#2563eb", "#3b82f6", "#60a5fa", "#bfdbfe", "#ffffff"];
     const ps = Array.from({ length: 170 }, () => {
       const a = -Math.PI / 2 + (Math.random() - 0.5) * 2.4, v = (7 + Math.random() * 12) * dpr;
       return { x: cx, y: cy, vx: Math.cos(a) * v, vy: Math.sin(a) * v, s: (4 + Math.random() * 6) * dpr, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, c: rand(cols), o: Math.random() < 0.3, life: 1 };
