@@ -1,16 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- ← replace example.com with your domain -->
+<!-- 404 Services — https://finite78.github.io/404-services/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://example.com/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://example.com/products.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://example.com/status.html</loc><lastmod>2026-12-08</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/free-tools.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
-  <url><loc>https://example.com/guides.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://example.com/faq.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://example.com/valorant.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/fortnite.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/rust.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/rainbow-six.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/rob-run.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://example.com/hwid-spoofer.html</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://finite78.github.io/404-services/products.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-valorant</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-valorant-pro</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-valorant-private</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-valorant-skins</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-fortnite</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-perm</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=outplayed-rob-run</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=bullet-spoofer</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zaliant-perm</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=404-services-temp</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=pirates-emulator</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zalo-emulator</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zalo-emulator-pro</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zaliant-rust</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zalo-rust</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/product.html?id=zalo-r6</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/status.html</loc><lastmod>2026-12-09</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/free-tools.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://finite78.github.io/404-services/guides.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://finite78.github.io/404-services/faq.html</loc><lastmod>2026-12-09</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://finite78.github.io/404-services/valorant.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/fortnite.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/rust.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/rainbow-six.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/rob-run.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://finite78.github.io/404-services/hwid-spoofer.html</loc><lastmod>2026-12-09</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>

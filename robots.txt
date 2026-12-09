@@ -1,6 +1,6 @@
-# ← replace example.com with your domain
+# 404 Services — https://finite78.github.io/404-services/
 User-agent: *
 Allow: /
 Disallow: /staff.html
 
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://finite78.github.io/404-services/sitemap.xml

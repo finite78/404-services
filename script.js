@@ -9,7 +9,7 @@ const CONFIG = {
   brand: "404 SERVICES",
 
   // Dirección oficial de la web (sin barra final). ← pon aquí tu dominio
-  siteUrl: "https://example.com",
+  siteUrl: "https://finite78.github.io/404-services",
 
   // Invitación de Discord: todos los botones de la web apuntan aquí.
   // ← pega tu invitación (p. ej. "https://discord.gg/abcd1234"). Vacío = sin botones de Discord.
@@ -20,7 +20,7 @@ const CONFIG = {
   communityUrl: "https://freedm.wtf",
 
   // Base de tu API (opcional): estado en vivo, vouches y analítica propia.
-  // ← p. ej. "https://api.example.com". Vacío = la web no hace ninguna petición.
+  // ← p. ej. "https://api.midominio.com". Vacío = la web no hace ninguna petición.
   apiBase: "",
 
   // Galerías de producto: actívalas cuando existan las imágenes en assets/products/gallery/.
@@ -924,10 +924,22 @@ function renderProduct() {
   const plans = p.plans || [];
   let picked = Math.max(0, plans.findIndex((x) => x.popular));
   document.title = `${p.name} — ${CONFIG.brand}`;
+  const productUrl = `${CONFIG.siteUrl}/product.html?id=${slug(p)}`;
   const canon = document.createElement("link");
   canon.rel = "canonical";
-  canon.href = `${CONFIG.siteUrl}/product.html?id=${slug(p)}`;
+  canon.href = productUrl;
   document.head.appendChild(canon);
+  const setMeta = (prop, value) => {
+    let m = document.head.querySelector(`meta[property="${prop}"]`);
+    if (!m) { m = document.createElement("meta"); m.setAttribute("property", prop); document.head.appendChild(m); }
+    m.setAttribute("content", value);
+  };
+  const productDesc = `Buy ${p.name} at ${CONFIG.brand}. ${CONFIG.guarantee.short}`;
+  setMeta("og:title", `${p.name} — ${CONFIG.brand}`);
+  setMeta("og:description", productDesc);
+  setMeta("og:url", productUrl);
+  const metaDesc = document.head.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", productDesc);
 
   const det = DETAILS[p.name] || {};
   const feats = det.features || p.features || [];
