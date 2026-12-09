@@ -1,0 +1,87 @@
+/* ==========================================================================
+   404 SERVICES — staff.css (staff portal)
+   Usa las variables de style.css. Solo se carga en staff.html.
+   ========================================================================== */
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+
+/* ---------- Puerta ---------- */
+.staff-lock { min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 150px 20px 90px; }
+.staff-lock-card {
+  width: min(100%, 470px); padding: 34px 30px 28px; text-align: center;
+  border: 1px solid var(--line); border-radius: 18px;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(37, 99, 235, 0.18), transparent 70%), var(--card);
+  box-shadow: 0 40px 100px -50px rgba(37, 99, 235, 0.6);
+}
+.staff-lock-card h1 { margin: 18px 0 10px; font-size: clamp(2rem, 6vw, 2.6rem); letter-spacing: -0.03em; }
+.staff-lock-card > p { color: var(--muted); font-size: 14px; }
+.staff-form { display: flex; gap: 10px; margin: 24px 0 0; }
+.staff-form input {
+  flex: 1; min-width: 0; height: 44px; padding: 0 14px;
+  border: 1px solid var(--line-2); border-radius: 9px; background: #0b0b0b; color: #fff;
+  font-size: 15px; letter-spacing: 0.08em;
+}
+.staff-form input:focus { outline: none; border-color: rgba(37, 99, 235, 0.7); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2); }
+.staff-form .btn { height: 44px; }
+.staff-error { margin: 12px 0 0; color: #f87171; font-size: 13px; font-weight: 600; }
+.staff-note { margin: 18px 0 0; color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+
+/* ---------- Panel ---------- */
+.staff-app { padding: 150px 0 90px; }
+.staff-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+.staff-top h1 { margin: 14px 0 8px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; }
+.staff-top h1:focus { outline: none; }
+.staff-sub { color: var(--muted); font-size: 14px; max-width: 60ch; }
+
+.staff-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 22px; }
+.staff-stat { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.staff-stat b { display: block; font-family: var(--font-title); font-size: 1.8rem; line-height: 1; }
+.staff-stat span { color: var(--muted); font-size: 12px; }
+.staff-stat--ok b { color: #60a5fa; }
+.staff-stat--warn b { color: #f59e0b; }
+.staff-stat--off b { color: #a3a3a3; }
+
+.staff-grid { display: grid; gap: 18px; }
+.staff-card { padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.staff-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.staff-card-head h2 { font-size: 1.05rem; }
+.staff-hint { color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.staff-hint code { color: var(--tint); }
+
+.staff-rows { display: grid; gap: 8px; max-height: 430px; overflow: auto; padding-right: 4px; }
+.staff-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #101010; }
+.staff-row-name { font-size: 13px; font-weight: 600; }
+.staff-row-cat { display: block; color: var(--muted); font-size: 11px; font-weight: 400; }
+.staff-select { height: 34px; padding: 0 8px; border: 1px solid var(--line-2); border-radius: 7px; background: #0b0b0b; color: #fff; font-size: 12px; }
+.staff-select:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.staff-json {
+  width: 100%; margin-top: 14px; padding: 10px 12px; resize: vertical;
+  border: 1px solid var(--line); border-radius: 9px; background: #0b0b0b; color: var(--tint);
+  font: 12px/1.5 ui-monospace, "SF Mono", Consolas, monospace;
+}
+
+.staff-side { display: grid; gap: 18px; align-content: start; }
+.staff-tpls { display: grid; gap: 10px; }
+.staff-tpl { padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: #101010; }
+.staff-tpl b { display: block; font-size: 12.5px; margin-bottom: 4px; }
+.staff-tpl p { color: var(--muted); font-size: 12px; line-height: 1.5; margin-bottom: 8px; }
+.staff-tpl .btn { height: 30px; padding: 0 12px; font-size: 12px; }
+
+.staff-check { display: grid; gap: 8px; }
+.staff-check label { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #e4e4e7; cursor: pointer; }
+.staff-check input { width: 16px; height: 16px; accent-color: var(--accent); }
+.staff-check input:checked + span { color: var(--dim); text-decoration: line-through; }
+
+.staff-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.staff-links a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #101010; font-size: 12.5px; font-weight: 600; }
+.staff-links a:hover { border-color: var(--accent); color: #fff; }
+
+@media (min-width: 980px) {
+  .staff-stats { grid-template-columns: repeat(4, 1fr); }
+  .staff-grid { grid-template-columns: 1.35fr 1fr; }
+}
+@media (max-width: 520px) {
+  .staff-form { flex-direction: column; }
+  .staff-form .btn { width: 100%; }
+}

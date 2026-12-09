@@ -646,6 +646,7 @@ function renderFooter() {
           <ul class="bullet-list">
             ${NAV.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}
             ${discord ? `<li><a href="${discord}" ${ext}>Discord</a></li>` : ""}
+            <li><a href="staff.html">Staff portal</a></li>
           </ul>
         </div>
       </div>
